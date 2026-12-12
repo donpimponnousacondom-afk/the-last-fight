@@ -1,0 +1,16 @@
+.git/
+.env*
+node_modules/
+dist/
+test-results/
+playwright-report/
+renders/
+film/
+.venv*/
+.modal.toml
+assets/
+
+__pycache__/
+*.pyc
+.ruff_cache/
+docs/

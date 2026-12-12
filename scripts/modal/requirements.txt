@@ -1,0 +1,2 @@
+# Python 3.14. Run dry plans and numerical tests without a Modal login.
+modal==1.5.5

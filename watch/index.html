@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c0d0f" />
+    <meta
+      name="description"
+      content="Red Scarf, the 18-second arrival at Spring Street. Watch at 60 fps or step through the 1,080 frames and open any frame in the 3D editor."
+    />
+    <title>Red Scarf · The Last Fight</title>
+    <link rel="icon" href="/6.svg" />
+  </head>
+  <body>
+    <header id="mast"></header>
+    <main id="review">
+      <div class="film-title">
+        <div class="heading">
+          <h1>
+            <a id="arrival-title" aria-current="page" href="/watch/">Red Scarf</a>
+            <span aria-hidden="true">/</span>
+            <a id="battle-title" href="/fight/">Live battle</a>
+          </h1>
+          <p><span id="duration">00:18</span> <i></i> 1080p <i></i> <span id="fps">60 fps</span></p>
+        </div>
+        <div class="actions">
+          <button id="copy" aria-label="Copy link to frame" title="Copy link to this frame">
+            <i data-lucide="link-2"></i>
+          </button>
+          <a
+            id="download"
+            href="/films/red-scarf.mp4"
+            download="Red Scarf.mp4"
+            aria-label="Download MP4"
+            title="Download MP4"
+          >
+            <i data-lucide="download"></i>
+          </a>
+          <a
+            id="edit"
+            href="/?move=arrival&amp;studio=camera&amp;frame=0"
+            title="Open this frame in Studio"
+          >
+            <i data-lucide="clapperboard"></i> <span id="edit-label">Edit frame</span>
+            <i data-lucide="arrow-up-right"></i>
+          </a>
+          <output id="notice" role="status" hidden></output>
+        </div>
+      </div>
+      <div id="screen" data-poster>
+        <div class="picture">
+          <video id="film" width="1920" height="1080" playsinline controls preload="metadata"></video>
+          <noscript><p>Use the download link to watch the film without JavaScript.</p></noscript>
+          <button id="curtain" aria-label="Play Red Scarf" tabindex="-1" hidden>
+            <span><i data-lucide="play"></i></span>
+          </button>
+          <p id="unavailable" hidden>
+            Playback unavailable.
+            <a id="fallback-download" href="/films/red-scarf.mp4" download="Red Scarf.mp4"
+              >Download the film</a
+            >
+          </p>
+        </div>
+        <div id="deck" hidden>
+          <div class="timeline">
+            <span id="elapsed">00:00</span>
+            <input
+              id="scrub"
+              aria-label="Film playhead"
+              type="range"
+              min="0"
+              max="1079"
+              value="0"
+              step="1"
+            />
+            <span id="finish">00:18</span>
+          </div>
+          <div class="transport">
+            <div class="settings">
+              <button id="mute" title="Mute (M)" aria-label="Mute" aria-keyshortcuts="M">
+                <i data-lucide="volume-2"></i><i data-lucide="volume-x"></i>
+              </button>
+              <label class="speed">
+                <select id="speed" aria-label="Playback speed" title="Playback speed">
+                  <option value=".25">0.25×</option>
+                  <option value=".5">0.5×</option>
+                  <option value="1" selected>1×</option>
+                  <option value="1.5">1.5×</option>
+                  <option value="2">2×</option>
+                </select>
+                <i data-lucide="chevron-down"></i>
+              </label>
+            </div>
+            <div class="playback">
+              <button
+                id="previous"
+                title="Previous frame (← or comma, Shift for 10)"
+                aria-label="Previous frame"
+                aria-keyshortcuts="ArrowLeft ,"
+              >
+                <i data-lucide="step-back"></i>
+              </button>
+              <button id="play" title="Play (Space)" aria-label="Play" aria-keyshortcuts="Space">
+                <i data-lucide="play"></i><i data-lucide="pause"></i><i data-lucide="rotate-ccw"></i>
+              </button>
+              <button
+                id="next"
+                title="Next frame (→ or period, Shift for 10)"
+                aria-label="Next frame"
+                aria-keyshortcuts="ArrowRight ."
+              >
+                <i data-lucide="step-forward"></i>
+              </button>
+            </div>
+            <div class="readout">
+              <label for="frame">Frame</label>
+              <input
+                id="frame"
+                aria-label="Frame number, 0 to 1079"
+                title="Jump to a frame from 0 to 1079"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]{1,4}"
+                autocomplete="off"
+                maxlength="4"
+                value="0000"
+              />
+              <span id="last-frame">/ 1079</span>
+              <button id="expand" title="Full screen (F)" aria-label="Full screen" aria-keyshortcuts="F">
+                <i data-lucide="maximize"></i><i data-lucide="minimize"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav id="moments" aria-label="Jump to a moment"></nav>
+    </main>
+    <script type="module" src="/src/review/player.ts"></script>
+  </body>
+</html>

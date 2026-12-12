@@ -1,0 +1,776 @@
+/* Give the picture all space left by the masthead and the two control rails. */
+#review {
+  --titles: clamp(64px, 9.7svh, 102px);
+  --room: calc(100svh - var(--mast) - var(--titles) - 164px);
+  width: min(1580px, calc(100% - var(--railpad) * 2), max(630px, calc(var(--room) * 16 / 9)));
+  margin: 0 auto;
+  padding-bottom: 16px;
+  font-variant-numeric: tabular-nums;
+}
+#review :is(button, input, select, a) {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  text-decoration: none;
+  border-radius: 0;
+  min-width: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+#review button:disabled {
+  opacity: 0.27;
+  cursor: default;
+}
+#review :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    opacity 0.15s;
+}
+#review svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.75;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+#review .film-title,
+#review .heading,
+#review .heading p,
+#review .actions,
+#review .transport > div {
+  display: flex;
+  align-items: center;
+}
+#review .film-title {
+  justify-content: space-between;
+  gap: 8px;
+  height: var(--titles);
+}
+#review .heading {
+  gap: 20px;
+  align-items: baseline;
+}
+#review .heading h1 {
+  font-size: clamp(26px, 3.8svh, 42px);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  margin: 0;
+}
+#review .heading p {
+  gap: 10px;
+  font: 12px/1.2 var(--mono);
+  letter-spacing: 0.015em;
+  color: var(--ash);
+  margin: 0;
+  text-transform: uppercase;
+}
+#review .heading p i {
+  width: 3px;
+  height: 3px;
+  background: #737478;
+  border-radius: 100%;
+}
+#review .actions {
+  position: relative;
+  gap: 4px;
+}
+#review .actions :is(button, a),
+#review .transport button {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+}
+#review .actions :is(button, a) {
+  color: #c1c1c4;
+}
+#review .actions #edit {
+  width: auto;
+  gap: 8px;
+  margin-left: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 0 12px;
+  border: 1px solid #ffffff36;
+  color: var(--paper);
+}
+#review #edit svg {
+  width: 16px;
+  height: 16px;
+}
+#review #edit svg:last-child {
+  width: 14px;
+  height: 14px;
+  margin-left: 1px;
+  opacity: 0.72;
+}
+#review #notice {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 3;
+  background: #28282b;
+  padding: 10px 13px;
+  border-radius: 6px;
+  max-width: min(310px, 80vw);
+  width: max-content;
+  font-size: 13px;
+  line-height: 1.4;
+  box-shadow: 0 3px 14px #0006;
+}
+#screen {
+  position: relative;
+}
+#screen .picture {
+  position: relative;
+  aspect-ratio: 16/9;
+  background: #030305;
+  overflow: hidden;
+  border-radius: 5px;
+}
+#film {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#screen #curtain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#curtain span {
+  display: none;
+}
+#screen[data-poster] #curtain span {
+  display: grid;
+  place-items: center;
+  width: clamp(56px, 8.35vw, 84px);
+  aspect-ratio: 1;
+  border-radius: 100%;
+  background: #070708b0;
+  backdrop-filter: blur(8px);
+  color: white;
+  box-shadow:
+    inset 0 0 0 1px #ffffff5e,
+    0 6px 20px #0003;
+  transition:
+    transform 0.19s,
+    background 0.19s;
+}
+#screen #curtain svg {
+  fill: currentColor;
+  stroke-width: 1;
+  width: 36%;
+  height: 36%;
+  margin-left: 5%;
+}
+#unavailable {
+  position: absolute;
+  inset: auto 0 0;
+  background: #060608e0;
+  padding: 16px;
+  text-align: center;
+  margin: 0;
+}
+#review #unavailable a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#deck {
+  padding-top: 6px;
+}
+#review .timeline {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 32px;
+  color: var(--ash);
+  font: 12px/1 var(--mono);
+  letter-spacing: -0.015em;
+}
+#review #elapsed {
+  color: var(--paper);
+}
+#review #scrub {
+  flex: 1;
+  width: 100%;
+  height: 32px;
+  --rail: linear-gradient(
+    to right,
+    var(--red) 0%,
+    var(--red) var(--pos),
+    #ffffff36 var(--pos),
+    #ffffff36 100%
+  );
+  touch-action: pan-y;
+  appearance: none;
+}
+#scrub::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 10px;
+  background: var(--rail);
+}
+#scrub::-moz-range-track {
+  height: 4px;
+  border-radius: 10px;
+  background: var(--rail);
+}
+#scrub::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  background: var(--red);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-top: -4px;
+  box-shadow: 0 1px 5px #0006;
+}
+#scrub::-moz-range-thumb {
+  background: var(--red);
+  border: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+#review .transport {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 44px;
+}
+#review .settings {
+  justify-self: start;
+  margin-left: -9px;
+  gap: 3px;
+}
+#review .settings .speed {
+  position: relative;
+  text-align: center;
+  display: flex;
+  align-items: center;
+}
+#review #speed {
+  appearance: none;
+  width: 70px;
+  text-align: center;
+  padding: 0 21px 0 8px;
+  height: 38px;
+  border-radius: 8px;
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 500;
+}
+#review #speed option {
+  background: #1b1b1e;
+  color: white;
+}
+#review .speed svg {
+  position: absolute;
+  right: 7px;
+  width: 13px;
+  height: 13px;
+  color: var(--ash);
+}
+#review .readout {
+  justify-self: end;
+  gap: 4px;
+  margin-right: -9px;
+  color: var(--ash);
+  font: 12px/1 var(--mono);
+}
+#review .readout label {
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+#review #frame {
+  cursor: text;
+  border-radius: 4px;
+  text-align: center;
+  width: 47px;
+  height: 26px;
+  background: #ffffff0d;
+  box-shadow: inset 0 0 0 1px var(--stroke);
+  color: var(--paper);
+  font: 13px/1 var(--mono);
+}
+#review .readout #expand {
+  color: var(--paper);
+  margin-left: 10px;
+}
+#review .playback {
+  gap: 14px;
+}
+#review .playback button svg {
+  fill: currentColor;
+  stroke-width: 1.5;
+  width: 18px;
+  height: 18px;
+}
+#review .playback #play {
+  background: var(--paper);
+  color: #101113;
+  border-radius: 50%;
+  width: 43px;
+  height: 43px;
+}
+#review #play svg {
+  stroke-width: 1.7;
+  width: 19px;
+  height: 19px;
+}
+#review #play .lucide-play {
+  margin-left: 2px;
+}
+#review #play .lucide-rotate-ccw {
+  fill: none;
+  stroke-width: 2;
+}
+#review #play svg,
+#review #expand svg,
+#review #mute svg {
+  display: none;
+}
+#screen:not([data-playing], [data-end]) #play .lucide-play,
+#screen[data-playing] #play .lucide-pause,
+#screen[data-end] #play .lucide-rotate-ccw,
+#screen:not([data-muted]) #mute .lucide-volume-2,
+#screen[data-muted] #mute .lucide-volume-x,
+#screen:not(:fullscreen) #expand .lucide-maximize,
+#screen:fullscreen #expand .lucide-minimize {
+  display: block;
+}
+#review #moments {
+  display: grid;
+  container-type: inline-size;
+  grid-template-columns: repeat(var(--marks), minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 21px;
+}
+#review #moments button {
+  position: relative;
+  justify-content: flex-start;
+  align-items: baseline;
+  gap: 10px;
+  height: 43px;
+  padding-top: 12px;
+  border-top: 2px solid #ffffff20;
+  color: #bdbdc1;
+  font-size: 14px;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+}
+#review #moments button span {
+  font: 11px/1 var(--mono);
+  color: #929297;
+  letter-spacing: 0;
+}
+#review #moments button[aria-current] {
+  color: #fff;
+  border-top-color: var(--red);
+}
+#review #moments button[aria-current] span {
+  color: var(--red);
+}
+@media (hover: hover) {
+  #review :is(.transport button, .actions a, .actions button, #speed):hover:not(:disabled),
+  #review #edit:hover {
+    background: #ffffff12;
+    color: white;
+  }
+  #screen[data-poster] #curtain:hover span {
+    transform: scale(1.055);
+    background: #08090bc9;
+  }
+  #review #moments button:hover:not([aria-current]) {
+    border-top-color: #eee;
+    color: #fff;
+  }
+  #review #frame:hover {
+    background: #ffffff19;
+  }
+  #review .playback #play:hover {
+    background: #fff;
+    transform: scale(1.045);
+    color: #000;
+  }
+}
+@media (min-width: 761px) and (max-height: 790px) {
+  #review {
+    --titles: 65px;
+    --room: calc(100svh - var(--mast) - var(--titles) - 148px);
+    padding-bottom: 10px;
+  }
+  #review #moments {
+    margin-top: 13px;
+  }
+  #review #moments button {
+    height: 36px;
+    font-size: 13px;
+    gap: 7px;
+    padding-top: 11px;
+  }
+}
+@media (max-width: 940px), (max-height: 698px) {
+  #review #moments button {
+    gap: 7px;
+    font-size: 13px;
+  }
+  #review #moments button span {
+    font-size: 10px;
+  }
+}
+@media (max-width: 760px) {
+  #review {
+    --titles: 92px;
+    width: calc(100% - 2 * var(--railpad));
+  }
+  #review .heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  #review .heading p {
+    font-size: 10.5px;
+    gap: 7px;
+  }
+  #review .heading h1 {
+    font-size: 27px;
+  }
+  #review .actions {
+    gap: 0;
+  }
+  #review .actions #edit {
+    margin-left: 4px;
+    padding: 0 9px;
+    gap: 5px;
+  }
+  #review #edit svg:first-child {
+    display: none;
+  }
+  #review .timeline {
+    gap: 9px;
+  }
+  #review .playback {
+    gap: 4px;
+  }
+  #review .readout label {
+    display: none;
+  }
+  #review .readout #expand {
+    margin-left: 2px;
+  }
+  #review #moments {
+    margin-top: 22px;
+    gap: 0;
+    grid-template-columns: 1fr;
+  }
+  #review #moments button {
+    align-items: center;
+    padding: 0 2px;
+    gap: 17px;
+    border-top: 1px solid var(--stroke);
+    height: clamp(46px, 6.6svh, 64px);
+    font-size: 15px;
+  }
+  #review #moments button[aria-current] {
+    border-top-color: var(--stroke);
+  }
+  #review #moments button[aria-current]::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -1px;
+    width: 39px;
+    height: 2px;
+    background: var(--red);
+  }
+  #review #moments button span {
+    font-size: 12px;
+  }
+  #review #moments button::after {
+    content: attr(data-label);
+    margin-left: auto;
+    font: 12px/1 var(--mono);
+    color: var(--ash);
+  }
+  #review #moments button[aria-current]::after {
+    color: var(--red);
+  }
+}
+@media (max-width: 530px) {
+  #review .readout span {
+    display: none;
+  }
+  #review .playback {
+    gap: 1px;
+  }
+  #review .settings {
+    gap: 0;
+  }
+  #review .transport button {
+    width: 34px;
+  }
+  #review #speed {
+    padding-left: 0;
+    padding-right: 15px;
+    width: 57px;
+    font-size: 13px;
+  }
+  #review .speed svg {
+    right: 1px;
+  }
+  #review #frame {
+    font-size: 16px;
+    width: 50px;
+    height: 30px;
+  }
+  #review #screen {
+    margin-inline: calc(-1 * var(--railpad));
+  }
+  #review #deck {
+    padding-inline: var(--railpad);
+  }
+  #screen .picture {
+    border-radius: 0;
+  }
+}
+@media (max-width: 370px) {
+  #review .actions :is(button, a) {
+    width: 33px;
+  }
+  #review .actions #edit {
+    font-size: 12px;
+    padding: 0 7px;
+  }
+  #review .heading h1 {
+    font-size: 24px;
+  }
+  #review .heading p {
+    font-size: 10px;
+    gap: 5px;
+  }
+  #review .playback #play {
+    width: 36px;
+    height: 36px;
+  }
+  #review .settings {
+    margin-left: -7px;
+  }
+  #review .readout {
+    margin-right: -7px;
+    gap: 0;
+  }
+  #review .transport button {
+    width: 30px;
+  }
+}
+@media (max-height: 600px) and (min-width: 566px) {
+  #review {
+    width: calc(100% - var(--railpad) * 2);
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) clamp(162px, 24vw, 240px);
+    grid-template-rows: auto 1fr;
+    gap: 10px 22px;
+    padding: 12px 0;
+  }
+  #review .film-title {
+    grid-column: 2;
+    flex-direction: column;
+    align-items: flex-start;
+    height: auto;
+    gap: 9px;
+  }
+  #review .heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+  #review .heading h1 {
+    font-size: 22px;
+  }
+  #review .heading p {
+    font-size: 10px;
+  }
+  #review .actions {
+    gap: 0;
+    margin-left: -6px;
+  }
+  #review .actions :is(button, a) {
+    width: 32px;
+    height: 32px;
+  }
+  #review .actions #edit {
+    margin-left: 3px;
+    gap: 5px;
+    padding: 0 7px;
+    font-size: 12px;
+  }
+  #review #edit svg:first-child {
+    display: none;
+  }
+  #review #moments {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin: 0;
+  }
+  #review #moments button {
+    align-items: center;
+    gap: 12px;
+    height: clamp(27px, calc((100svh - var(--mast) - 140px) / var(--marks)), 45px);
+    padding: 0;
+    border-top: 1px solid var(--stroke);
+    font-size: 13px;
+  }
+  #review #moments button[aria-current] {
+    border-color: var(--stroke);
+  }
+  #review #moments button span {
+    font-size: 11px;
+  }
+  #review #moments button::before,
+  #review #moments button::after {
+    display: none;
+  }
+  #review #screen {
+    grid-column: 1;
+    grid-row: 1/3;
+    justify-self: center;
+    width: min(100%, max(300px, calc((100svh - var(--mast) - 101px) * 16 / 9)));
+  }
+  #review .transport {
+    height: 38px;
+  }
+  #review .transport button {
+    width: 30px;
+  }
+  #review .playback #play {
+    width: 36px;
+    height: 36px;
+  }
+  #review .playback {
+    gap: 3px;
+  }
+  #review .timeline {
+    height: 30px;
+  }
+  #review .readout span,
+  #review .readout label {
+    display: none;
+  }
+  #review .readout #expand {
+    margin-left: 1px;
+  }
+  #review .settings {
+    gap: 0;
+  }
+  #review #speed {
+    width: 55px;
+    padding: 0 12px 0 0;
+    font-size: 13px;
+  }
+  #review .speed svg {
+    right: 0;
+  }
+  #deck {
+    padding-top: 1px;
+  }
+}
+#review #screen:fullscreen {
+  display: flex;
+  flex-direction: column;
+  background: #000;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+#screen:fullscreen .picture {
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+#review #screen:fullscreen #deck {
+  padding: 5px var(--railpad) max(10px, env(safe-area-inset-bottom));
+}
+@media (prefers-reduced-motion: reduce) {
+  #review * {
+    transition: none !important;
+  }
+}
+#review .heading h1 {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.32em;
+  white-space: nowrap;
+}
+#review .heading h1 span {
+  font-weight: 300;
+  color: #56585d;
+  font-size: 0.81em;
+}
+#review .heading h1 a:not([aria-current]) {
+  color: #919298;
+  font-size: 0.76em;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+}
+#review .heading h1 a:hover:not([aria-current]) {
+  color: var(--paper);
+}
+@media (max-width: 870px), (max-height: 680px) {
+  #review .heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+  #review .heading p {
+    font-size: 10px;
+  }
+  #review .heading h1 {
+    font-size: 23px;
+  }
+}
+@media (max-width: 400px) {
+  #review #edit span,
+  #review #edit svg:last-child {
+    display: none;
+  }
+  #review #edit svg:first-child {
+    display: block;
+    width: 17px;
+    height: 17px;
+  }
+  #review .heading h1 {
+    font-size: clamp(19px, 5.75vw, 23px);
+  }
+}
+@media (max-height: 600px) and (min-width: 566px) {
+  #review .heading h1 {
+    font-size: clamp(17px, 2.25vw, 23px);
+  }
+}
+@media (min-width: 761px) and (min-height: 601px) {
+  @container (max-width:780px) {
+    #review #moments button span {
+      display: none;
+    }
+  }
+}

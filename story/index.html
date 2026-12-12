@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0c0d0f" />
+    <meta
+      name="description"
+      content="Last Stop, Home. Follow a little black sticker from the 6 train to a window in the sky in 36 frames from a single take. Play with the original score, read the script or jump to each camera on the live set."
+    />
+    <title>Boards · The Last Fight</title>
+    <link rel="icon" href="/6.svg" />
+  </head>
+  <body>
+    <header id="mast"></header>
+    <main id="deck">
+      <header id="head">
+        <div>
+          <h1>Last Stop, Home</h1>
+          <p>One take <i></i> 36 boards <i></i> 1 min 58 sec <i></i> 60 fps</p>
+        </div>
+        <div id="actions">
+          <nav aria-label="Board view">
+            <button data-view="cut">Storyboard</button><button data-view="script">Script</button
+            ><button data-view="art">Concept art</button>
+          </nav>
+          <a href="/downloads/storyboard.pdf" class="pdf" download aria-label="Download storyboard PDF"
+            ><i data-lucide="download"></i> PDF</a
+          >
+        </div>
+      </header>
+      <section id="cut" aria-label="Timed storyboard">
+        <div id="layout">
+          <div id="picture">
+            <button id="still" aria-label="Enlarge frame">
+              <img id="image" alt="" /><span><i data-lucide="maximize"></i></span>
+            </button>
+            <div id="controls">
+              <button id="prev" title="Previous board (←)" aria-label="Previous board">
+                <i data-lucide="skip-back"></i>
+              </button>
+              <button id="play" title="Play with score (Space)" aria-label="Play with score">
+                <i data-lucide="play"></i><i data-lucide="pause" hidden></i>
+              </button>
+              <button id="next" title="Next board (→)" aria-label="Next board">
+                <i data-lucide="skip-forward"></i>
+              </button>
+              <output id="time">00:00</output>
+              <label id="track"
+                ><input
+                  type="range"
+                  min="0"
+                  max="7079"
+                  step="1"
+                  value="0"
+                  id="scrub"
+                  aria-label="Sequence timeline"
+              /></label>
+              <span id="total">01:58</span>
+              <button id="sound" title="Mute score (M)" aria-label="Mute score">
+                <i data-lucide="volume-2"></i><i data-lucide="volume-x" hidden></i>
+              </button>
+            </div>
+          </div>
+          <article id="scene">
+            <div id="topline">
+              <span id="wave"></span
+              ><button id="copy" aria-label="Copy link to shot" title="Copy link to shot">
+                <i data-lucide="link-2"></i>
+              </button>
+            </div>
+            <h2 id="heading"></h2>
+            <div id="measure"><span id="at"></span><span id="angle"></span><span id="ratio"></span></div>
+            <p id="action"></p>
+            <dl>
+              <dt><i data-lucide="video"></i> Camera</dt>
+              <dd id="lens"></dd>
+              <dt><i data-lucide="audio-lines"></i> Sound</dt>
+              <dd id="music"></dd>
+            </dl>
+            <a id="open" class="live" href="/fight/"
+              >Open live frame <i data-lucide="arrow-up-right"></i
+            ></a>
+          </article>
+        </div>
+        <div id="line">
+          <div id="counter"></div>
+          <div class="guide">
+            <span>Jump to</span
+            ><select id="reel" aria-label="Jump to chapter"></select
+            ><i data-lucide="chevron-down"></i>
+          </div>
+        </div>
+        <div id="roll" aria-label="Choose a board"></div>
+      </section>
+      <section id="script" hidden>
+        <div id="logline">
+          <p></p>
+          <a download href="/downloads/last-stop.md"><i data-lucide="download"></i> Text</a>
+        </div>
+        <nav id="chapters" aria-label="Jump to chapter"></nav>
+        <div id="pages"></div>
+      </section>
+      <section id="art" hidden>
+        <p>
+          Four early concept sheets. Select a page to see the details, or open its first board in the
+          storyboard.
+        </p>
+        <div id="prints"></div>
+      </section>
+      <footer>
+        <a href="/sound/last-stop.m4a" download><i data-lucide="music-2"></i> Download score</a>
+        <a href="/downloads/shots.json" download><i data-lucide="braces"></i> Shot data</a>
+        <a href="/downloads/cast-kit.zip" download><i data-lucide="package"></i> Asset kit</a>
+      </footer>
+    </main>
+    <dialog id="modal">
+      <header>
+        <span id="caption"></span>
+        <div>
+          <button id="enlarge" aria-label="Zoom" title="Zoom">
+            <i data-lucide="zoom-in"></i><i data-lucide="zoom-out" hidden></i>
+          </button>
+          <a id="download" href="" download title="Download image" aria-label="Download image"
+            ><i data-lucide="download"></i
+          ></a>
+          <button id="close" title="Close (Esc)" aria-label="Close"><i data-lucide="x"></i></button>
+        </div>
+      </header>
+      <div id="proof"><img id="sheet" alt="" /></div>
+      <div id="arrows">
+        <button id="left" title="Previous" aria-label="Previous">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <button id="right" title="Next" aria-label="Next"><i data-lucide="chevron-right"></i></button>
+      </div>
+    </dialog>
+    <audio id="score" preload="none" src="/sound/last-stop.m4a"></audio>
+    <output id="notice" role="status" hidden></output>
+    <script type="module" src="/src/story/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,233 @@
+/* Keep the same masthead, canvas proportions and transport as Arrival. */
+#review {
+  --room: calc(100svh - var(--mast) - var(--titles) - 183px);
+}
+#review .actions #cast-link {
+  gap: 8px;
+  min-width: max-content;
+  padding: 0 11px 0 3px;
+  margin-left: 9px;
+  color: var(--paper);
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  border: 1px solid #ffffff36;
+  overflow: hidden;
+}
+#review #cast-link svg {
+  width: 14px;
+  height: 14px;
+  color: var(--ash);
+}
+#avatar {
+  object-fit: cover;
+  align-self: flex-end;
+}
+#screen .picture {
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+#live {
+  display: block;
+  width: min(100cqw, 177.77778cqh);
+  height: auto;
+  aspect-ratio: 16/9;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#status,
+#fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  gap: 12px;
+  place-content: center;
+  justify-items: center;
+  background: #07080a;
+  color: var(--ash);
+  font-size: 13px;
+}
+#review #fallback a {
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#loading {
+  width: 153px;
+  height: 2px;
+  appearance: none;
+  border: 0;
+  accent-color: var(--red);
+  background: var(--stroke);
+}
+#loading::-webkit-progress-bar {
+  background: transparent;
+}
+#loading::-webkit-progress-value {
+  background: var(--red);
+}
+#loading::-moz-progress-bar {
+  background: var(--red);
+}
+.loading :is(#deck, #moments, #save, #copy) {
+  visibility: hidden;
+}
+.offline :is(#mast, .film-title, #moments, #deck, #status) {
+  display: none !important;
+}
+.offline #review,
+.offline #screen {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+#track {
+  flex: 1;
+  position: relative;
+  display: flex;
+}
+#ticks {
+  position: absolute;
+  inset: 0 6px;
+  pointer-events: none;
+}
+#ticks i {
+  position: absolute;
+  top: 14px;
+  width: 2px;
+  height: 4px;
+  background: var(--ink);
+}
+#review .transport #loop[aria-pressed='true'] {
+  color: var(--red);
+  background: #ff493b17;
+}
+#review #moments button {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  align-content: center;
+  align-items: center;
+  justify-items: start;
+  gap: 4px clamp(8px, 1vw, 15px);
+  height: 62px;
+  padding: 6px 1px 0;
+}
+#review #moments svg {
+  grid-row: 1 / 3;
+  width: clamp(32px, 4.65cqw, 56px);
+  height: auto;
+  opacity: 0.8;
+}
+#review #moments b {
+  font-weight: 500;
+  letter-spacing: -0.016em;
+}
+#review #moments time {
+  font: 11px/1 var(--mono);
+  color: #929297;
+  letter-spacing: 0;
+}
+#review #moments button[aria-current] svg,
+#review #moments button:hover svg {
+  opacity: 1;
+}
+#review #moments button[aria-current] time {
+  color: var(--red);
+}
+@media (min-width: 761px) and (max-height: 790px) {
+  #review {
+    --room: calc(100svh - var(--mast) - var(--titles) - 164px);
+  }
+  #review #moments button {
+    height: 54px;
+  }
+}
+@media (min-width: 761px) and (min-height: 601px) {
+  @container (max-width:780px) {
+    #review #moments button {
+      font-size: 12px;
+      column-gap: 6px;
+    }
+    #review #moments svg {
+      width: 28px;
+    }
+  }
+}
+@media (max-width: 760px), (max-height: 600px) {
+  #review #cast-link .wide {
+    display: none;
+  }
+  #review .actions #cast-link {
+    gap: 5px;
+    padding: 0 8px 0 0;
+    margin-left: 3px;
+  }
+  #review #moments button {
+    display: flex;
+    gap: clamp(12px, 4vw, 25px);
+    height: clamp(50px, 7.2svh, 70px);
+    padding: 0;
+  }
+  #review #moments svg {
+    width: 42px;
+  }
+  #review #moments time {
+    margin-left: auto;
+    font-size: 12px;
+  }
+  #review #moments button::after {
+    margin-left: 0;
+    width: 5ch;
+    text-align: right;
+  }
+}
+@media (max-width: 400px) {
+  #review #cast-link svg {
+    display: none;
+  }
+  #review .actions #cast-link {
+    gap: 3px;
+    margin-left: 1px;
+  }
+}
+@media (max-width: 355px) {
+  #review .heading p {
+    font-size: 9px;
+  }
+  #review .actions button {
+    width: 30px;
+  }
+  #review .actions #cast-link {
+    height: 32px;
+    font-size: 12px;
+  }
+  #avatar {
+    height: 26px;
+    width: 26px;
+  }
+  #review #moments button {
+    gap: 10px;
+  }
+}
+@media (max-height: 600px) and (min-width: 566px) {
+  #review #moments button {
+    gap: 10px;
+    height: clamp(26px, calc((100svh - var(--mast) - 146px) / var(--marks)), 43px);
+  }
+  #review #moments time {
+    font-size: 10px;
+  }
+  #review #moments svg {
+    width: 27px;
+  }
+  #review .actions #cast-link {
+    height: 32px;
+    padding: 0 7px 0 0;
+  }
+  #avatar {
+    height: 29px;
+    width: 29px;
+  }
+}

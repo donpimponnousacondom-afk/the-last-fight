@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "frame": 0,
+  "fps": 24,
+  "length": 120,
+  "start": 0,
+  "end": 119,
+  "loop": false,
+  "ratio": "16:9",
+  "camera": {
+    "position": [
+      64.08687221153879,
+      47.725759067679085,
+      100.91069968964678
+    ],
+    "target": [
+      0.6669532580306665,
+      0.8641193276217068,
+      0.9768981192710745
+    ],
+    "fov": 22,
+    "roll": 0
+  },
+  "keys": [
+    {
+      "frame": 0,
+      "curve": "spline",
+      "value": {
+        "position": [
+          64.08687221153879,
+          47.725759067679085,
+          100.91069968964678
+        ],
+        "target": [
+          0.6669532580306665,
+          0.8641193276217068,
+          0.9768981192710745
+        ],
+        "fov": 22,
+        "roll": 0
+      }
+    },
+    {
+      "frame": 36,
+      "curve": "spline",
+      "value": {
+        "position": [
+          36,
+          22.4,
+          58.4
+        ],
+        "target": [
+          2.15,
+          2.4,
+          4.2
+        ],
+        "fov": 22.5,
+        "roll": -2.2
+      }
+    },
+    {
+      "frame": 70,
+      "curve": "spline",
+      "value": {
+        "position": [
+          16.5,
+          7.8,
+          31
+        ],
+        "target": [
+          5.6,
+          2.3,
+          5
+        ],
+        "fov": 24.9,
+        "roll": -1.35
+      }
+    },
+    {
+      "frame": 100,
+      "curve": "spline",
+      "value": {
+        "position": [
+          8.93,
+          2.95,
+          16.9
+        ],
+        "target": [
+          7.76,
+          1.42,
+          5.04
+        ],
+        "fov": 26.3,
+        "roll": 0.15
+      }
+    },
+    {
+      "frame": 119,
+      "curve": "smooth",
+      "value": {
+        "position": [
+          6.14,
+          2.3,
+          12.41
+        ],
+        "target": [
+          9.07,
+          1.29,
+          5.35
+        ],
+        "fov": 22.3,
+        "roll": 0
+      }
+    }
+  ],
+  "path": true,
+  "follow": null,
+  "subject": "npc-05",
+  "edits": {},
+  "trace": {
+    "on": false,
+    "direction": "both",
+    "count": 3,
+    "interval": 6,
+    "opacity": 0.38
+  }
+}

@@ -1,0 +1,792 @@
+{
+  "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "instruments": {
+    "bass": [
+      [
+        "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E0_v3_rr1.wav",
+        28,
+        "3258f6728cacc74c5ad6addadaa8a61cbb9d57cd"
+      ],
+      [
+        "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E0_v3_rr2.wav",
+        28,
+        "92da6c6d93f06c950cbf8ebd737947cc8cd02769"
+      ],
+      [
+        "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G0_v3_rr1.wav",
+        31,
+        "219542998cac263bb0b5bd03ab02fd6bbdcb3d21"
+      ],
+      [
+        "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G0_v3_rr2.wav",
+        31,
+        "09b63873d4e3070f2d0c513f69cb827ed83911c0"
+      ],
+      [
+        "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A#0_v3_rr1.wav",
+        34,
+        "b5525c15a77e1871feb42f70cc17a6650aee4355"
+      ],
+      [
+        "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A#0_v3_rr2.wav",
+        34,
+        "3bcb6e93918b0e8355867acfcaca87106e421b23"
+      ],
+      [
+        "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_D1_v1_rr1.wav",
+        38,
+        "623693ad1479a3e1da230fe62b8d012406412d86"
+      ],
+      [
+        "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_D1_v1_rr2.wav",
+        38,
+        "6b66446765a55ddcad2fbfdf3b47fdc6737bc540"
+      ],
+      [
+        "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#1_v1_rr1.wav",
+        42,
+        "757d0487bc7ad3461aac13cdce1999fabb3952b3"
+      ],
+      [
+        "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#1_v1_rr2.wav",
+        42,
+        "9a7f711fd6039b0ba71e6061edfb7de9d7102a8a"
+      ]
+    ],
+    "low": [
+      [
+        "Strings/Solo Contrabass/Spic/BKCtbss_Spic_E0_v3_rr1.wav",
+        28,
+        "51db108d52c9a212fbc5e8e454bc0a6b4bf4abb6"
+      ],
+      [
+        "Strings/Solo Contrabass/Spic/BKCtbss_Spic_E0_v3_rr2.wav",
+        28,
+        "a3e80dea43cd183121c4bd51c1bf70387873f3d3"
+      ],
+      [
+        "Strings/Solo Contrabass/Spic/BKCtbss_Spic_G0_v3_rr1.wav",
+        31,
+        "08e14035167f3baf33d2388bb3a224b839c18564"
+      ],
+      [
+        "Strings/Solo Contrabass/Spic/BKCtbss_Spic_G0_v3_rr2.wav",
+        31,
+        "ed9eb3889e172db4dfe32cfde3fde6b692f1432d"
+      ],
+      [
+        "Strings/Solo Contrabass/Spic/BKCtbss_Spic_A#0_v3_rr1.wav",
+        34,
+        "4e04468888ee97306ae5b8ce73270c25e60ee612"
+      ],
+      [
+        "Strings/Solo Contrabass/Spic/BKCtbss_Spic_A#0_v3_rr2.wav",
+        34,
+        "94be75a715e9c897afa4d470f21f48006ee46ebd"
+      ],
+      [
+        "Strings/Solo Contrabass/Spic/BKCtbss_Spic_D1_v3_rr1.wav",
+        38,
+        "49365a97360e240092041c32071f73cb053e4f74"
+      ],
+      [
+        "Strings/Solo Contrabass/Spic/BKCtbss_Spic_D1_v3_rr2.wav",
+        38,
+        "5fa713d49854842b5fca7d4017dcf7c22a44a82c"
+      ],
+      [
+        "Strings/Solo Contrabass/Spic/BKCtbss_Spic_F#1_v1_rr1.wav",
+        42,
+        "b8ea57d499c58ca57b0c1d85a921c2511b8c0502"
+      ],
+      [
+        "Strings/Solo Contrabass/Spic/BKCtbss_Spic_F#1_v1_rr2.wav",
+        42,
+        "c2340e867d5c68c57d520fbe92e88bd21019d5d3"
+      ]
+    ],
+    "cello": [
+      [
+        "Strings/Cello Section/spic/spic_C1_v2_RR1.wav",
+        36,
+        "a8bd5d4e51a6c38c7ce1949cd1b50850eecb51e6"
+      ],
+      [
+        "Strings/Cello Section/spic/spic_C1_v2_RR2.wav",
+        36,
+        "4ac53906d49989bb98b5c0deb549e1f2c33c9dea"
+      ],
+      [
+        "Strings/Cello Section/spic/spic_E1_v2_RR1.wav",
+        40,
+        "9d40bd22e27a51218e404019a2b5920529cb2015"
+      ],
+      [
+        "Strings/Cello Section/spic/spic_E1_v2_RR2.wav",
+        40,
+        "aa826bae797c1c9b5a4191859fd65321c93949c0"
+      ],
+      [
+        "Strings/Cello Section/spic/spic_G1_v2_RR1.wav",
+        43,
+        "373cf1dd9138334460fe9c108e31a3a257d22497"
+      ],
+      [
+        "Strings/Cello Section/spic/spic_G1_v2_RR2.wav",
+        43,
+        "e09e531c9a46ac44547c6c040dc7073c12e8c3d3"
+      ],
+      [
+        "Strings/Cello Section/spic/spic_B1_v2_RR1.wav",
+        47,
+        "7ea6d7230a2c6c29cd6750c9ff3357edb6621ee5"
+      ],
+      [
+        "Strings/Cello Section/spic/spic_B1_v2_RR2.wav",
+        47,
+        "3e68292dfe615f66e42cb2da40486beec4675e80"
+      ],
+      [
+        "Strings/Cello Section/spic/spic_D2_v2_RR1.wav",
+        50,
+        "feaa6ecee38e4b5dd478aaf88c2cb1264cc45c4c"
+      ],
+      [
+        "Strings/Cello Section/spic/spic_D2_v2_RR2.wav",
+        50,
+        "7566f8e267570edcdcf2e1b8069b4e30baaef610"
+      ],
+      [
+        "Strings/Cello Section/spic/spic_F2_v2_RR1.wav",
+        53,
+        "3c0258c27207d83e8f932c732c74534b077e3c08"
+      ],
+      [
+        "Strings/Cello Section/spic/spic_F2_v2_RR2.wav",
+        53,
+        "a383e1f075923e4452286f07b4c1a2aae7b9a0b7"
+      ],
+      [
+        "Strings/Cello Section/spic/spic_A2_v2_RR1.wav",
+        57,
+        "6023bf05728d62289c152b3deb52f0e194dbf146"
+      ],
+      [
+        "Strings/Cello Section/spic/spic_A2_v2_RR2.wav",
+        57,
+        "6cf453f636aec69acaf3a67540560a6fb1b3a0c3"
+      ],
+      [
+        "Strings/Cello Section/spic/spic_C3_v2_RR1.wav",
+        60,
+        "44110289cbce539a41aabc50f6d48a665f563198"
+      ],
+      [
+        "Strings/Cello Section/spic/spic_C3_v2_RR2.wav",
+        60,
+        "ca63b74ef7bff88e4ed632f6032ead210f562079"
+      ]
+    ],
+    "pluck": [
+      [
+        "Strings/Cello Section/pizzT/pizzT_C1_v2_RR1.wav",
+        36,
+        "e863415fcc1daf43bb56c7ad2990774f66c1cb98"
+      ],
+      [
+        "Strings/Cello Section/pizzT/pizzT_C1_v2_RR2.wav",
+        36,
+        "a6030389c8d46bdbfdcb9954de2db56972743873"
+      ],
+      [
+        "Strings/Cello Section/pizzT/pizzT_G1_v2_RR1.wav",
+        43,
+        "9e6b7510899020e0deffdf7cd84ebc207057ec27"
+      ],
+      [
+        "Strings/Cello Section/pizzT/pizzT_G1_v2_RR2.wav",
+        43,
+        "dc1935483eda7148f8db4cc3b62d0f6dce23a4d6"
+      ],
+      [
+        "Strings/Cello Section/pizzT/pizzT_D2_v2_RR1.wav",
+        50,
+        "55891f1ec98c1742b27e0b7565c0ef2f027e9bbc"
+      ],
+      [
+        "Strings/Cello Section/pizzT/pizzT_D2_v2_RR2.wav",
+        50,
+        "15d9901c6962456d98fa7e435e485df07bd39e3e"
+      ],
+      [
+        "Strings/Cello Section/pizzT/pizzT_A2_v2_RR1.wav",
+        57,
+        "72e0f0d5d328ff59c7b0227a451c1a226b892265"
+      ],
+      [
+        "Strings/Cello Section/pizzT/pizzT_A2_v2_RR2.wav",
+        57,
+        "fa1956ce30140cf95d335c16a5d8986b53751c8e"
+      ]
+    ],
+    "legato": [
+      [
+        "Strings/Cello Section/susvib/susvib_E1_v3_1.wav",
+        40,
+        "666f0d1ba1a76133c12c9859222c1c7094b613cf"
+      ],
+      [
+        "Strings/Cello Section/susvib/susvib_B1_v3_1.wav",
+        47,
+        "56c81412c60a2b04b8556dfa26a7e0127357c5cb"
+      ],
+      [
+        "Strings/Cello Section/susvib/susvib_F2_v3_1.wav",
+        53,
+        "a384e84a342ab9be12ca55b92c845a3c351b75bf"
+      ],
+      [
+        "Strings/Cello Section/susvib/susvib_A2_v3_1.wav",
+        57,
+        "ad696c6ad3cbacb37b6d9cf4f26da4a54521e7ce"
+      ]
+    ],
+    "tremolo": [
+      [
+        "Strings/Violin Section/Trem/VlnEns_Trem_A2_v1.wav",
+        57,
+        "b28d43995483f64a32dfaddbdd8769f8fd35ad89"
+      ],
+      [
+        "Strings/Violin Section/Trem/VlnEns_Trem_D3_v1.wav",
+        62,
+        "2e8354f7829d070b6a974c36c56bcc3544678ee4"
+      ],
+      [
+        "Strings/Violin Section/Trem/VlnEns_Trem_A3_v1.wav",
+        69,
+        "6ca230c6b393661456b0bd423171698ed0e6961e"
+      ],
+      [
+        "Strings/Violin Section/Trem/VlnEns_Trem_E4_v1.wav",
+        76,
+        "79a43accef11a57dde4a39b6b7aef0d291834661"
+      ]
+    ],
+    "violins": [
+      [
+        "Strings/Violin Section/susVib/VlnEns_susVib_A2_v2.wav",
+        57,
+        "5960b46c4678a146834594031d0bba1048855102"
+      ],
+      [
+        "Strings/Violin Section/susVib/VlnEns_susVib_D3_v2.wav",
+        62,
+        "31143ae1a31ddd57baa38b3e79a4415b108a0007"
+      ],
+      [
+        "Strings/Violin Section/susVib/VlnEns_susVib_F#3_v2.wav",
+        66,
+        "33a19df9d89a5dbb174b9f72e6ae79a07327b2b6"
+      ],
+      [
+        "Strings/Violin Section/susVib/VlnEns_susVib_A3_v2.wav",
+        69,
+        "401653718e521b65712da594a53d22184f4a207a"
+      ],
+      [
+        "Strings/Violin Section/susVib/VlnEns_susVib_C4_v2.wav",
+        72,
+        "1c8e05059b270f870342a03e19b93882d6dd1e1b"
+      ],
+      [
+        "Strings/Violin Section/susVib/VlnEns_susVib_E4_v2.wav",
+        76,
+        "2c33cc296b9b3654fd08fc9e9887042eabee738d"
+      ],
+      [
+        "Strings/Violin Section/susVib/VlnEns_susVib_G4_v2.wav",
+        79,
+        "c36674326c6d0b6ae8bf5d20b52b6ddd005719bb"
+      ],
+      [
+        "Strings/Violin Section/susVib/VlnEns_susVib_D5_v2.wav",
+        86,
+        "804a72a49c07eed754e377b354f8e54a4805476d"
+      ]
+    ],
+    "spic": [
+      [
+        "Strings/Violin Section/Spic/VlnEns_Spic_A2_v2_rr1.wav",
+        57,
+        "c1cfa82aa2b930acbacb8b1cbffc3a1158a3a0ad"
+      ],
+      [
+        "Strings/Violin Section/Spic/VlnEns_Spic_A2_v2_rr2.wav",
+        57,
+        "b2f9297553bb58fdbc99b8119935d6fa215397d9"
+      ],
+      [
+        "Strings/Violin Section/Spic/VlnEns_Spic_D3_v2_rr1.wav",
+        62,
+        "4894f893f93143180d5234212d0440110dac0b8f"
+      ],
+      [
+        "Strings/Violin Section/Spic/VlnEns_Spic_D3_v2_rr2.wav",
+        62,
+        "ec4376833eaffafb05c1895ed2f31b0f22552f57"
+      ],
+      [
+        "Strings/Violin Section/Spic/VlnEns_Spic_F#3_v2_rr1.wav",
+        66,
+        "f08c57a675190d1f562d4055b8fda58064f69cdc"
+      ],
+      [
+        "Strings/Violin Section/Spic/VlnEns_Spic_F#3_v2_rr2.wav",
+        66,
+        "2e51e90cf6031974c73c1045a7c97f1e6587140b"
+      ],
+      [
+        "Strings/Violin Section/Spic/VlnEns_Spic_A3_v2_rr1.wav",
+        69,
+        "fb4ac5e085c3d9e4a0623247a74004cbd8881f9b"
+      ],
+      [
+        "Strings/Violin Section/Spic/VlnEns_Spic_A3_v2_rr2.wav",
+        69,
+        "c93c24bab8ebc7573a91f8763a665876f81febe0"
+      ],
+      [
+        "Strings/Violin Section/Spic/VlnEns_Spic_C4_v2_rr1.wav",
+        72,
+        "ae3b8629fbbdb12ca1c6627ecdc5c0228ecb9ed0"
+      ],
+      [
+        "Strings/Violin Section/Spic/VlnEns_Spic_C4_v2_rr2.wav",
+        72,
+        "8ce6ba371c35d70704829e8923a0aab4621b1aa1"
+      ],
+      [
+        "Strings/Violin Section/Spic/VlnEns_Spic_E4_v2_rr1.wav",
+        76,
+        "f95512f43f61703daa2c436071627ef6b7bb6a9d"
+      ],
+      [
+        "Strings/Violin Section/Spic/VlnEns_Spic_E4_v2_rr2.wav",
+        76,
+        "c9b02904df2283cf50b765e9b16c6ccfb4c78042"
+      ],
+      [
+        "Strings/Violin Section/Spic/VlnEns_Spic_G4_v2_rr1.wav",
+        79,
+        "59f932de2ed91cb8148b600a2a1a4fd0e0914421"
+      ],
+      [
+        "Strings/Violin Section/Spic/VlnEns_Spic_G4_v2_rr2.wav",
+        79,
+        "56f44b7808cbb5570dbdc90487f1dc1a5b398326"
+      ]
+    ],
+    "horn": [
+      [
+        "Brass/F Horn/sus/MOHorn_sus_C1_v2_1.wav",
+        36,
+        "48ea1921e88607d0aea8aece16be6bc2456f6a4e"
+      ],
+      [
+        "Brass/F Horn/sus/MOHorn_sus_G1_v2_1.wav",
+        43,
+        "e09ff9550c6ed4b660baeaba5497040ca7add35e"
+      ],
+      [
+        "Brass/F Horn/sus/MOHorn_sus_D2_v2_1.wav",
+        50,
+        "665f09cf0fe70efdcec1d93b064d5a5a32d6ebe0"
+      ],
+      [
+        "Brass/F Horn/sus/MOHorn_sus_A2_v2_1.wav",
+        57,
+        "5ea35c7b0bf50d85195ba726380e611817f4ba9a"
+      ],
+      [
+        "Brass/F Horn/sus/MOHorn_sus_C3_v2_1.wav",
+        60,
+        "9f89dc248404a1a1e0240035ac5fa55c89e9c9cd"
+      ]
+    ],
+    "fan": [
+      [
+        "Brass/F Horn/stac/MOHorn_stac_G1_v2_rr1.wav",
+        43,
+        "d9056fbcb1723f83a646e2686027d64190928b06"
+      ],
+      [
+        "Brass/F Horn/stac/MOHorn_stac_G1_v2_rr2.wav",
+        43,
+        "5f69b52371a079189e097644b839e295b5b860b1"
+      ],
+      [
+        "Brass/F Horn/stac/MOHorn_stac_D2_v2_rr1.wav",
+        50,
+        "d6a5165f419819413bf907b65c2bec795ba864db"
+      ],
+      [
+        "Brass/F Horn/stac/MOHorn_stac_D2_v2_rr2.wav",
+        50,
+        "ebb78e98cacebf05e2016b9a244ce0f4481a9621"
+      ],
+      [
+        "Brass/F Horn/stac/MOHorn_stac_A2_v2_rr1.wav",
+        57,
+        "6a8e9210be8110d882d8802b6220a5fabc700f14"
+      ],
+      [
+        "Brass/F Horn/stac/MOHorn_stac_A2_v2_rr2.wav",
+        57,
+        "b23c4741a106b8d7316516b2db6c4c976e44374b"
+      ],
+      [
+        "Brass/F Horn/stac/MOHorn_stac_C3_v2_rr1.wav",
+        60,
+        "674eb871334956e97c2fbbe0954bb412f9fac62b"
+      ],
+      [
+        "Brass/F Horn/stac/MOHorn_stac_C3_v2_rr2.wav",
+        60,
+        "e4915198b7c7fa377c7a53b730ca16ef9d6a07ea"
+      ]
+    ],
+    "trombone": [
+      [
+        "Brass/Tenor Trombone/stac/tenortbn_stac_A#0_v4_rr1.wav",
+        34,
+        "72c262cae03320cea616854e6e9a7edd87c03445"
+      ],
+      [
+        "Brass/Tenor Trombone/stac/tenortbn_stac_A#0_v4_rr2.wav",
+        34,
+        "9f35ceb2fc078fca63f93ec75413e6b504884c31"
+      ],
+      [
+        "Brass/Tenor Trombone/stac/tenortbn_stac_F1_v4_rr1.wav",
+        41,
+        "2a88b80622277b5a4739445a7945cdc7a95123b8"
+      ],
+      [
+        "Brass/Tenor Trombone/stac/tenortbn_stac_F1_v4_rr2.wav",
+        41,
+        "0f778971b23d1c279757fc918fb822959294868e"
+      ],
+      [
+        "Brass/Tenor Trombone/stac/tenortbn_stac_A#1_v4_rr1.wav",
+        46,
+        "9947fab6818aebb2977c473e964088638b02ff14"
+      ],
+      [
+        "Brass/Tenor Trombone/stac/tenortbn_stac_A#1_v4_rr2.wav",
+        46,
+        "d323f7ba3db673b459f94b23175e9305a5a2995d"
+      ],
+      [
+        "Brass/Tenor Trombone/stac/tenortbn_stac_F2_v4_rr1.wav",
+        53,
+        "1ccb564b7564df62ac16af6947e1216489730941"
+      ],
+      [
+        "Brass/Tenor Trombone/stac/tenortbn_stac_F2_v4_rr2.wav",
+        53,
+        "86b845ae3d94c6e8213b61364a37c318904efc00"
+      ],
+      [
+        "Brass/Tenor Trombone/stac/tenortbn_stac_A#2_v4_r2.wav",
+        58,
+        "df7df76b2dc43e31e2848b5942b91ffcc4da6548"
+      ],
+      [
+        "Brass/Tenor Trombone/stac/tenortbn_stac_A#2_v4_rr1.wav",
+        58,
+        "8d68825cf75741d32d75bd182130bb6ebb0bf3e9"
+      ]
+    ],
+    "tuba": [
+      [
+        "Brass/Tuba/stac/Tuba3_stac_A#0_v2_rr1_Sum.wav",
+        34,
+        "a9165d8b01971e32a3185b50052d0cf34741e625"
+      ],
+      [
+        "Brass/Tuba/stac/Tuba3_stac_A#0_v2_rr2_Sum.wav",
+        34,
+        "208f679bd7760d68a5c5dc396024122c3686fb83"
+      ],
+      [
+        "Brass/Tuba/stac/Tuba3_stac_D#1_v2_rr1_Sum.wav",
+        39,
+        "950438ecb7217d5a4a6d0c8af6d814a92ab5be0e"
+      ],
+      [
+        "Brass/Tuba/stac/Tuba3_stac_D#1_v2_rr2_Sum.wav",
+        39,
+        "5a2c37217f7cdb9125142ab5b05dcd41a20e5be2"
+      ],
+      [
+        "Brass/Tuba/stac/Tuba3_stac_F1_v2_rr1_Sum.wav",
+        41,
+        "ee1eace963e4bceaa70c84b6a0f6cbd67cfacb21"
+      ],
+      [
+        "Brass/Tuba/stac/Tuba3_stac_F1_v2_rr2_Sum.wav",
+        41,
+        "3e2525a304ec4894d7adb477d2e8134d46b6a3b1"
+      ]
+    ],
+    "bassoon": [
+      [
+        "Woodwinds/Bassoon/stac/PSBassoon_F1_v2_rr1.wav",
+        41,
+        "5c48832f84e3a49419ab17814f0caf276030725f"
+      ],
+      [
+        "Woodwinds/Bassoon/stac/PSBassoon_C2_v2_rr1.wav",
+        48,
+        "09c3c9fc98e243d444e282a7db4fcfc9c600ba33"
+      ],
+      [
+        "Woodwinds/Bassoon/stac/PSBassoon_G2_v2_rr1.wav",
+        55,
+        "5d238aedb1eeec47fb0831eb44a9c01400d9aa38"
+      ]
+    ],
+    "harp": [
+      [
+        "Strings/Harp/KSHarp_D2_mf.wav",
+        50,
+        "2a9d5a18ceb32459a29995a4e68e06c8f78dff5d"
+      ],
+      [
+        "Strings/Harp/KSHarp_A2_mf.wav",
+        57,
+        "265383d75cb23b2882ca297e6c50908e3ec8247a"
+      ],
+      [
+        "Strings/Harp/KSHarp_E3_mf.wav",
+        64,
+        "5c6c7410ae0ff7800214931f9db9a7f52db5987e"
+      ],
+      [
+        "Strings/Harp/KSHarp_G3_mf.wav",
+        67,
+        "a2f7fcc2bce81d039d9c0c529a94159f589f36e1"
+      ],
+      [
+        "Strings/Harp/KSHarp_D4_mf.wav",
+        74,
+        "342eec5072e2c0a7fb7cb03b6f5b46d84ed6ac69"
+      ],
+      [
+        "Strings/Harp/KSHarp_A4_mf.wav",
+        81,
+        "acbece38a84e886cb5516e0f29d6ff5d38900fe1"
+      ],
+      [
+        "Strings/Harp/KSHarp_E5_mf.wav",
+        88,
+        "20675907d698db011d0c8bc72cf9af4e7a1ac971"
+      ]
+    ],
+    "glock": [
+      [
+        "Percussion/Glock/glock_medium_G4.wav",
+        79,
+        "a7d9ca6c68e4c56327d83f0653ee3e16e4810265"
+      ],
+      [
+        "Percussion/Glock/glock_medium_C5.wav",
+        84,
+        "db079c70946137f543820b6a6ac023d0afaac47c"
+      ],
+      [
+        "Percussion/Glock/glock_medium_G5.wav",
+        91,
+        "dbaf80bc3975016095de3a611a202b581931311c"
+      ],
+      [
+        "Percussion/Glock/glock_medium_C6.wav",
+        96,
+        "c02ff721d10eb3551372806653368f45ea5dc367"
+      ]
+    ],
+    "wood": [
+      [
+        "Percussion/Marimba/Marimba_hit_Outrigger_C2_loud_01.wav",
+        48,
+        "155e036d3aa04fba9d3389e2cdf3accec9842e01"
+      ],
+      [
+        "Percussion/Marimba/Marimba_hit_Outrigger_G2_loud_01.wav",
+        55,
+        "b73a4b8febfdeb8e86ab13edabd1e663caebd378"
+      ],
+      [
+        "Percussion/Marimba/Marimba_hit_Outrigger_F3_loud_01.wav",
+        65,
+        "646d1490ead56eaf0db10c96ac352c80d3275736"
+      ],
+      [
+        "Percussion/Marimba/Marimba_hit_Outrigger_C4_loud_01.wav",
+        72,
+        "fe3ec22b99ed4afdd007d0107d925669e7e1d4c9"
+      ],
+      [
+        "Percussion/Marimba/Marimba_hit_Outrigger_G4_loud_01.wav",
+        79,
+        "3c6ea81532f6924112581140e8f530e6cc45739d"
+      ]
+    ],
+    "kick": [
+      [
+        "Percussion/BDrumNewhit_v6_rr1_Sum.wav",
+        60,
+        "0bd3b2ebbebffcd253eb9b061b24677278d0b34a"
+      ],
+      [
+        "Percussion/BDrumNewhit_v6_rr2_Sum.wav",
+        60,
+        "c8745b65f57dfd91c6421ecea49b45ac7ef0358f"
+      ]
+    ],
+    "softkick": [
+      [
+        "Percussion/BDrumNewhit_v4_rr1_Sum.wav",
+        60,
+        "2c50b244be4321074ce64fffcf87f8f570634f6e"
+      ]
+    ],
+    "tom": [
+      [
+        "Percussion/Timpani/Timpani3_Hit_v4_rr1_Sum.wav",
+        60,
+        "020341b6f206e571211e240e544f2bc314215553"
+      ],
+      [
+        "Percussion/Timpani/Timpani3_Hit_v4_rr2_Sum.wav",
+        60,
+        "f724d0f32e5ee8dc0ed7231707843f92ab0cde0f"
+      ]
+    ],
+    "floor": [
+      [
+        "Percussion/Timpani/Timpani1_Hit_v3_rr1_Sum.wav",
+        60,
+        "86d8e078c8820d49fd15124fe037cbd667ae8fa2"
+      ],
+      [
+        "Percussion/Timpani/Timpani1_Hit_v3_rr2_Sum.wav",
+        60,
+        "3e681d3622b0a6e73eef4c0411312969656f5f2c"
+      ]
+    ],
+    "high": [
+      [
+        "Percussion/Timpani/Timpani5_Hit_v4_rr1_Sum.wav",
+        60,
+        "5de0226ebb7e3b4a343b23e71517147aa5102f2e"
+      ],
+      [
+        "Percussion/Timpani/Timpani5_Hit_v4_rr2_Sum.wav",
+        60,
+        "c9bc3ccf75025ad7f907d833a1d1d417a945a5b3"
+      ]
+    ],
+    "roll": [
+      [
+        "Percussion/Timpani/Rolls/Timpani3_Roll_v5_rr1_Sum.wav",
+        60,
+        "135a2ecf726a055521fbd7fe3ea5e3a97ee47e54"
+      ]
+    ],
+    "snare": [
+      [
+        "Percussion/Snare2-HitSN_v7_rr1_Sum.wav",
+        60,
+        "2d1c3921045d4c2d6148a9a16e764e2bfdfc6cd7"
+      ],
+      [
+        "Percussion/Snare2-HitSN_v7_rr2_Sum.wav",
+        60,
+        "87d4aee035e4ac29ebca2787048594c059509962"
+      ]
+    ],
+    "brush": [
+      [
+        "Percussion/Snare2-HitSN_v3_rr1_Sum.wav",
+        60,
+        "42b9e96ed8cc11399b12fffa7977c8e41e9c586a"
+      ],
+      [
+        "Percussion/Snare2-HitSN_v3_rr2_Sum.wav",
+        60,
+        "df0031afe7073164604fe48982ddeb0b9dd88704"
+      ]
+    ],
+    "side": [
+      [
+        "Percussion/Claves1_Hit_v2_rr1_Sum.wav",
+        60,
+        "64d31c2fa742947d83a431c266b7a18644e8d3e1"
+      ],
+      [
+        "Percussion/Claves1_Hit_v2_rr2_Sum.wav",
+        60,
+        "9e52456881fcac88e9ff0fb69f7e3125afae0df2"
+      ]
+    ],
+    "block": [
+      [
+        "Percussion/LogDrumLo_MedM_v3_rr1_Sum.wav",
+        60,
+        "45df3307b66e64ce44c6d5a622f1009f61baca14"
+      ],
+      [
+        "Percussion/LogDrumLo_MedM_v3_rr2_Sum.wav",
+        60,
+        "b9d34cc3569e5eb798b7c3c2ccfcbf302374f47f"
+      ]
+    ],
+    "crash": [
+      [
+        "Percussion/cymbal-crashshort_v1.wav",
+        60,
+        "3ee85753be6fec03f97da3e67206ac502902f772"
+      ]
+    ],
+    "rise": [
+      [
+        "Percussion/susCymb1-cresc-Short_v1.wav",
+        60,
+        "02778411d215601a2de99ac1a7210cc9a5eb32e6"
+      ]
+    ],
+    "gong": [
+      [
+        "Percussion/gongHit_f.wav",
+        60,
+        "fb946327a07e2ab62722c981a09f25f81f7c2be7"
+      ]
+    ],
+    "rim": [
+      [
+        "Percussion/BrakeDrum1_Hammer_v1_Sum.wav",
+        60,
+        "7a36432bb2abf6515f84d4e31f63b3c41deed911"
+      ]
+    ],
+    "ring": [
+      [
+        "Percussion/BellTree_Stroke1_v1_Sum.wav",
+        60,
+        "4ae81aa1cee673cd7be162419b752301669a3d2d"
+      ]
+    ]
+  }
+}

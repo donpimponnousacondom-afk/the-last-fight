@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0d0f"><link rel="icon" href="/6.svg">
+<title>Cast · The Last Fight</title>
+<meta name="description" content="Fit five animated fighters with interchangeable arcade gear. Inspect cloth, pressure waves and handoffs one frame at a time.">
+</head><body>
+<header id="mast"></header>
+<main id="bench">
+  <div id="left">
+    <section id="stage" aria-label="Character turntable">
+      <canvas id="figure" tabindex="0" aria-label="Drag to turn the model. Scroll to zoom."></canvas>
+      <img id="fallback" alt="Selected fighter" hidden>
+      <div class="over">
+        <p id="rank"></p><h1 id="name">Red Scarf</h1>
+      </div>
+      <div class="tools">
+        <button id="trace" title="Chronophotography (C)" aria-label="Chronophotography" aria-pressed="false"><i data-lucide="blend"></i></button>
+        <button id="centre" title="Reset camera (R)" aria-label="Reset camera"><i data-lucide="scan"></i></button>
+        <button id="share" aria-label="Copy link to pose" title="Copy link to pose"><i data-lucide="link-2"></i></button>
+        <button id="still" aria-label="Save transparent PNG" title="Save transparent PNG"><i data-lucide="download"></i></button>
+      </div>
+      <output id="badge" hidden></output>
+      <div id="cue"><span></span><i></i><a id="open" href="/fight/">See in battle <i data-lucide="arrow-up-right"></i></a></div>
+      <div class="view"><button id="less" aria-label="Zoom out"><i data-lucide="minus"></i></button><button id="near" aria-label="Zoom in"><i data-lucide="plus"></i></button></div>
+    </section>
+    <div id="transport">
+      <button id="play" aria-label="Pause" title="Play or pause (Space)"><i data-lucide="play" hidden></i><i data-lucide="pause"></i></button>
+      <button id="prev" aria-label="Previous frame" title="Previous frame (,)"><i data-lucide="step-back"></i></button>
+      <button id="next" aria-label="Next frame" title="Next frame (.)"><i data-lucide="step-forward"></i></button>
+      <input id="frame" type="range" min="0" max="197" value="0" aria-label="Frame">
+      <output id="index">000 / 197</output>
+      <select id="rate" title="Playback speed" aria-label="Playback speed"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+    </div>
+    <div id="roster" aria-label="Select a character"></div>
+  </div>
+  <aside id="wardrobe">
+    <div class="switch" id="tabs"><button id="fighters" aria-pressed="true">Fighters</button><button id="models" aria-pressed="false">Set pieces</button></div>
+    <section id="model-tab" hidden>
+       <div id="props"></div>
+       <div class="bar" id="contact-zone" hidden><label for="variant">Impact</label><select id="variant"></select></div>
+       <p id="prop-text"></p>
+       <div class="switch" id="damage-marks" hidden aria-label="Jump to damage stage"><button id="mark-before">Before</button><button id="mark-buckled">Crush</button><button id="mark-settled">Settled</button></div>
+       <button id="prop-play" class="main"><i data-lucide="rotate-ccw"></i> Replay motion</button>
+    </section>
+    <section id="cast-tab">
+      <div class="bar"><h2>Motion</h2><select id="move" aria-label="Movement"></select></div>
+      <div id="events">
+        <button data-mode="wave"><i data-lucide="radio"></i> Shockwave</button>
+        <button data-mode="fall"><i data-lucide="wind"></i> Fall</button>
+        <button data-mode="ascend"><i data-lucide="zap"></i> Overdrive</button>
+        <button data-mode="cross" id="special"><i data-lucide="clapperboard"></i> <span>Crossing</span></button>
+      </div>
+      <div id="seal-control" hidden></div>
+      <label class="meter">Wind<input id="air" type="range" min="0" max="185" step="1" value="100"><output id="wind">100%</output></label>
+      <label class="meter">Energy<input id="power" type="range" min="0" max="100" step="1" value="0"><output id="energy">0%</output></label>
+      <div class="bar mid"><h2>Gear <small id="equipped"></small></h2><button id="clear">Clear</button></div>
+      <div id="rack" aria-label="Choose gear"></div>
+      <div class="details">
+        <img id="item" alt="">
+        <div><h3 id="item-title"></h3><span id="slot"></span></div>
+        <button id="fit"></button>
+      </div>
+      <p id="about"></p>
+      <button id="pass" class="main"><i data-lucide="arrow-right-left"></i> Pass to Red Scarf</button>
+      <a id="download" href="" download><i data-lucide="download"></i><span>Download item</span></a>
+    </section>
+    <div id="library-links"><a href="/pressure/"><i data-lucide="wind"></i> Cloth study</a><a href="/downloads/cast-kit.zip" download><i data-lucide="download"></i> Asset kit</a></div>
+  </aside>
+</main>
+<script type="module" src="/src/cast/main.ts"></script>
+</body></html>

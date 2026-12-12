@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#090d13" />
+  <meta name="description" content="Direct the camera and choreograph a miniature Spring Street in SoHo, New York." />
+  <title>The Last Fight · Spring St</title>
+  <link rel="icon" href="/6.svg" />
+  <link rel="preload" href="/spring-st/block-preview.webp" as="image" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <main id="app">
+    <section id="viewer" aria-label="Spring Street diorama">
+      <div id="stage">
+        <img id="poster" alt="" src="/spring-st/block-preview.webp" fetchpriority="high" />
+        <canvas id="live" tabindex="0" aria-label="Spring St in 3D. Drag to orbit, scroll to zoom, shift-drag to pan. Press T for Studio or ? for controls."></canvas>
+        <div id="shade"></div>
+        <div id="grid" hidden></div>
+        <div id="marker" hidden><span></span></div>
+      </div>
+      <header class="overlay">
+        <div class="identity"><span class="badge" aria-label="Line 6">6</span><div><h1>Spring St</h1><p>SoHo, Manhattan</p></div></div>
+        <div class="cluster">
+          <a id="battle-link" class="round" href="/fight/" title="Open the 118-second battle">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5c7 0 12 9 20 7-6 7-14-1-20-7Zm0 10 5-2 7 5c-5-2-9 1-12-3Z"/></svg>
+            Battle
+          </a>
+          <button type="button" class="round" id="studio-toggle" aria-expanded="false" aria-controls="studio" title="Open Studio (T)" aria-label="Open Studio">
+            <i data-lucide="clapperboard"></i><span>Studio</span><kbd>T</kbd>
+          </button>
+          <button type="button" class="round play-toggle" id="pause" aria-label="Pause animation" title="Pause animation (Space)">
+            <svg class="pause-icon" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>
+            <svg class="play-icon" viewBox="0 0 24 24"><path d="M6 4.7a1 1 0 0 1 1.5-.85l12.2 7.3a1 1 0 0 1 0 1.7L7.5 20.2a1 1 0 0 1-1.5-.86Z"/></svg>
+          </button>
+          <button type="button" class="round" id="full" aria-label="Enter full screen" title="Enter full screen (F)">
+            <svg viewBox="0 0 24 24"><path id="full-path" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+          </button>
+        </div>
+      </header>
+      <div id="bottom" class="overlay">
+        <div class="hint"><svg viewBox="0 0 24 24"><rect x="5.35" y="1.9" width="13.3" height="20.2" rx="6.65"/><path d="M12 6v3.5"/></svg>Drag to orbit<i></i>Scroll to zoom</div>
+        <nav class="dock views" aria-label="Camera views">
+          <button type="button" data-view="block" aria-pressed="true" title="View the whole block (1)"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Z M3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg>Block</button>
+          <button type="button" data-view="street" aria-pressed="false" title="View the street (2)"><svg viewBox="0 0 24 24"><path d="M3 21V8l8-4v17M11 10h9v11M2 21h20M6.5 11v1m0 4v1M15 14h1m-1 3h1"/></svg>Street</button>
+          <button type="button" data-view="subway" aria-pressed="false" title="View the subway (3)"><svg viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="16" rx="3.5"/><path d="M4 11h16M12 3v8M8 15h.1M16 15h.1M8 18.5l-3 3m11-3 3 3"/></svg>Subway</button>
+        </nav>
+        <div class="dock zoom" aria-label="Zoom and reset">
+          <button id="out" aria-label="Zoom out" title="Zoom out (−)"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+          <button id="in" aria-label="Zoom in" title="Zoom in (+)"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+          <span></span><button id="reset" aria-label="Reset view" title="Reset view (R)"><svg viewBox="0 0 24 24"><path d="M3.5 10a8.6 8.6 0 1 1 2.2 8M3.5 4.5v5.6h5.7"/></svg></button>
+        </div>
+      </div>
+      <div id="progress" role="progressbar" aria-label="Building Spring St" aria-valuemin="0" aria-valuemax="100"></div>
+      <div id="status" role="status" hidden></div>
+      <div id="fallback" hidden><span>3D requires WebGL 2</span><button id="retry">Retry</button></div>
+      <button id="show-ui" class="round" aria-label="Show controls" title="Show controls (H)" hidden><i data-lucide="eye"></i></button>
+    </section>
+    <aside id="studio" aria-label="Studio" hidden>
+      <div class="title-row">
+        <h2>The Last Fight</h2>
+        <button id="undo" aria-label="Undo" title="Undo (Ctrl Z)"><i data-lucide="undo-2"></i></button>
+        <button id="redo" aria-label="Redo" title="Redo (Ctrl Shift Z)"><i data-lucide="redo-2"></i></button>
+        <button id="help" aria-label="Keyboard shortcuts" title="Controls and shortcuts (?)"><i data-lucide="circle-help"></i></button>
+        <button id="close-studio" aria-label="Close Studio" title="Close Studio (T)"><i data-lucide="x"></i></button>
+      </div>
+      <nav class="tabs" aria-label="Studio tools">
+        <button data-tab="camera" aria-pressed="true"><i data-lucide="video"></i>Camera</button>
+        <button data-tab="cast" aria-pressed="false"><i data-lucide="person-standing"></i>Cast</button>
+        <button data-tab="motion" aria-pressed="false"><i data-lucide="blend"></i>Motion</button>
+      </nav>
+      <div id="inspector">
+        <section id="camera-fields" class="group">
+          <div class="section-title" id="tracking" hidden><span id="tracking-name"></span><button class="text-btn" id="unlink" title="Keep this camera pose and stop following">Unlink</button></div>
+          <div class="section-title"><h3>Position <small>m</small></h3><button class="text-btn" id="copy-camera" title="Copy full-precision camera as JSON"><i data-lucide="copy"></i>Copy</button></div>
+          <div class="vector" id="position"></div>
+          <div class="section-title"><h3>Look at <small>m</small></h3><button id="pick" class="text-btn" aria-pressed="false" title="Set the target on a surface"><i data-lucide="crosshair"></i>Pick point</button></div>
+          <div class="vector" id="target"></div>
+          <label class="meter">Field of view<input type="range" min="4" max="120" step=".1" id="fov-slide" aria-label="Field of view slider"><span class="number"><input type="number" id="fov" min="4" max="120" step=".1" aria-label="Field of view">°</span></label>
+          <label class="meter">Roll<input type="range" min="-180" max="180" step=".1" id="roll-slide" aria-label="Roll slider"><span class="number"><input id="roll" type="number" step=".1" aria-label="Roll">°</span></label>
+          <label class="meter" title="Depth of field focuses at the look-at point">Lens blur<input type="range" min="0" max="100" step="1" id="blur-slide" aria-label="Lens blur slider"><span class="number"><input id="blur" type="number" step="1" min="0" max="100" aria-label="Lens blur">%</span></label>
+          <div class="row"><label for="ratio">Framing</label><select id="ratio">
+            <option value="auto">Fit viewport</option><option>16:9</option><option>9:16</option><option>2.39:1</option><option>1:1</option>
+          </select><button id="guides" class="control icon" title="Show thirds" aria-label="Show thirds" aria-pressed="false"><i data-lucide="grid-2-x-2"></i></button></div>
+        </section>
+        <section id="subject-panel" class="group" hidden>
+          <div class="section-title"><h3>Subject</h3><span id="subject-state"></span></div>
+          <div class="subject-picker"><b id="swatch"></b><select id="subject" aria-label="Subject"></select></div>
+          <div class="button-row">
+            <button class="control" id="focus-actor" title="Frame the selected subject"><i data-lucide="focus"></i>Frame</button>
+            <button class="control" id="follow" aria-pressed="false" title="Move the camera with this subject"><i data-lucide="route"></i>Follow</button>
+            <button class="control icon" id="visibility" aria-label="Hide subject" title="Hide subject"><i data-lucide="eye"></i><i data-lucide="eye-off"></i></button>
+          </div>
+        </section>
+        <section id="actor-fields" class="group" hidden>
+          <div class="section-title"><h3>World position <small>m</small></h3><button id="reset-actor" class="text-btn" title="Reset this actor's edits"><i data-lucide="rotate-ccw"></i>Reset</button></div>
+          <div class="vector" id="actor-position"></div>
+          <label class="meter">Heading<input type="range" min="-180" max="180" step=".1" id="heading-slide" aria-label="Heading slider"><span class="number"><input type="number" step=".1" id="heading" aria-label="Heading">°</span></label>
+          <div class="two-col">
+            <label>Local time<span class="number"><input type="number" step=".01" id="local-time" aria-label="Subject time">s</span></label>
+            <label>Speed<span class="number"><input type="number" step=".05" min="-10" max="10" id="actor-speed" aria-label="Subject speed">×</span></label>
+          </div>
+          <div class="button-row">
+            <button id="freeze" class="control"><i data-lucide="pause"></i><span>Freeze</span></button>
+            <button class="control" id="sync"><i data-lucide="timer-reset"></i>Sync time</button>
+          </div>
+        </section>
+        <section id="keys-panel" class="group">
+          <div class="section-title"><h3 id="keys-heading">Camera path</h3><label class="toggle" id="path-option"><span>Preview</span><input id="path" type="checkbox" role="switch" aria-label="Preview camera path"></label></div>
+          <div class="button-row key-edit">
+            <button id="set-key" class="primary"><i data-lucide="diamond-plus"></i><span>Add key</span><kbd>K</kbd></button>
+            <select id="curve" aria-label="Interpolation to next key" title="Interpolation to next key"><option value="smooth">Smooth</option><option value="linear">Linear</option><option value="spline">Spline</option><option value="hold">Hold</option></select>
+          </div>
+          <div id="key-list"></div>
+          <p id="key-tip" class="tip">Set a key, move the playhead, then frame your next shot and set another key.</p>
+        </section>
+        <section id="chrono-fields" class="group" hidden>
+          <div class="section-title"><h3>Chronophotography</h3><label class="toggle"><input id="trace" type="checkbox" role="switch" aria-label="Chronophotography"></label></div>
+          <p class="tip">Compare the selected subject’s poses in 3D. Step one frame at a time with <kbd>,</kbd> and <kbd>.</kbd></p>
+          <div class="segmented">
+            <button data-direction="past"><b class="past"></b>Past</button>
+            <button data-direction="both" aria-pressed="true">Both</button>
+            <button data-direction="future"><b class="future"></b>Future</button>
+          </div>
+          <label class="meter">Poses per side<input type="range" id="count-slide" min="1" max="10" step="1" aria-label="Pose count slider"><span class="number"><input type="number" id="count" aria-label="Poses per side" min="1" max="10" step="1"></span></label>
+          <label class="meter">Spacing<input type="range" id="interval-slide" min="1" max="120" step="1" aria-label="Spacing slider"><span class="number"><input type="number" id="interval" aria-label="Spacing in frames" min="1" max="120" step="1">f</span></label>
+          <label class="meter">Opacity<input type="range" id="opacity-slide" min="5" max="95" step="1" aria-label="Opacity slider"><span class="number"><input type="number" id="opacity" aria-label="Opacity" min="5" max="95" step="1">%</span></label>
+          <div id="samples" role="group" aria-label="Jump to an exposure frame" hidden></div>
+          <p class="tip" id="trace-state"></p>
+        </section>
+        <section id="playback-settings" class="group" hidden>
+          <div class="section-title"><h3>Playback range</h3><button class="text-btn" id="clear-range">Full range</button></div>
+          <div class="two-col">
+            <label>In frame<span class="number"><input type="number" min="0" step="1" id="start" aria-label="In frame"><button type="button" data-mark="start" title="Set in at playhead (I)" aria-label="Mark in">I</button></span></label>
+            <label>Out frame<span class="number"><input type="number" min="1" step="1" id="end" aria-label="Out frame"><button type="button" data-mark="end" title="Set out at playhead (O)" aria-label="Mark out">O</button></span></label>
+          </div>
+          <div class="two-col">
+            <label>Duration<span class="number"><input type="number" min="1" max="600" step="1" id="duration" aria-label="Shot duration">s</span></label>
+            <label>Frame rate<select id="fps"><option value="24">24 fps</option><option value="30">30 fps</option><option value="60">60 fps</option></select></label>
+          </div>
+        </section>
+      </div>
+      <div class="studio-footer">
+        <button class="control" id="shot"><i data-lucide="folder-open"></i>Shot</button>
+        <button class="control" id="snapshot"><i data-lucide="camera"></i>Save frame</button>
+        <button class="control icon" id="clean" title="Hide controls (H)" aria-label="Hide controls"><i data-lucide="eye-off"></i></button>
+      </div>
+    </aside>
+    <section id="timeline" aria-label="Timeline" hidden>
+      <div class="transport">
+        <div class="shuttle">
+          <button data-seek="start" title="Go to in point (Home)" aria-label="Go to in point"><i data-lucide="skip-back"></i></button>
+          <button data-step="-1" title="Previous frame (,)" aria-label="Previous frame"><i data-lucide="step-back"></i></button>
+          <button class="play-toggle" id="play" title="Play animation (Space)" aria-label="Play animation"><i data-lucide="play" class="play-icon"></i><i data-lucide="pause" class="pause-icon"></i></button>
+          <button data-step="1" title="Next frame (.)" aria-label="Next frame"><i data-lucide="step-forward"></i></button>
+          <button data-seek="end" title="Go to out point (End)" aria-label="Go to out point"><i data-lucide="skip-forward"></i></button>
+        </div>
+        <output id="timecode" title="Minutes, seconds, frames">00:00:00</output>
+        <label id="frame-box">F<input id="frame" type="number" value="0" min="0" step="1" aria-label="Frame number"></label>
+        <div class="spacer"></div>
+        <button id="trace-shortcut" aria-label="Chronophotography" title="Chronophotography (C)" aria-pressed="false"><i data-lucide="blend"></i><span>Chronophotography</span></button>
+        <button id="loop" aria-label="Loop playback" aria-pressed="true" title="Loop playback (L)"><i data-lucide="repeat"></i></button>
+        <select id="speed" aria-label="Playback speed" title="Playback speed">
+          <option value="-2">−2×</option><option value="-1">−1×</option><option value="-.5">−½×</option><option value="-.25">−¼×</option><option value=".1">0.1×</option><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option>
+        </select>
+        <button id="clock-settings" title="Playback range and frame rate" aria-label="Playback settings"><span>24 fps</span><i data-lucide="settings-2"></i></button>
+      </div>
+      <div id="ruler">
+        <div id="ticks"></div><div id="rail"><div id="section"></div><div id="elapsed"></div></div>
+        <input id="scrub" type="range" min="0" max="719" step="1" aria-label="Timeline scrubber" value="0">
+        <div id="diamonds"></div><div id="playhead"></div>
+      </div>
+    </section>
+  </main>
+  <dialog id="shot-dialog">
+    <div class="dialog-title"><h2>Shot settings</h2><button data-close aria-label="Close shot settings"><i data-lucide="x"></i></button></div>
+    <div class="group">
+      <div class="row"><label for="quality">Preview quality</label><select id="quality"><option value="auto">Auto</option><option value="cinema">Full</option><option value="balanced">Balanced</option><option value="draft">Draft</option></select></div>
+      <div class="row"><label for="resolution">Frame export</label><select id="resolution"><option value="1920">1920 px</option><option value="2560">2560 px</option><option value="3840">3840 px</option></select></div>
+      <p class="tip">PNG uses the long edge shown, full lighting and no controls. Turn on chronophotography to include the poses.</p>
+    </div>
+    <div class="group">
+      <h3>Shot file</h3>
+      <p class="tip">Keep the camera, timing, cast changes and keyframes in one editable JSON file.</p>
+      <div class="button-row"><button id="save" class="primary"><i data-lucide="download"></i>Save shot</button><button id="open" class="control"><i data-lucide="folder-open"></i>Load shot</button></div>
+      <button id="arrival" class="control"><i data-lucide="film"></i>Red Scarf · Train arrival</button>
+      <button id="example" class="control"><i data-lucide="route"></i>Try a 5-second camera move</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </div>
+    <div class="button-row"><button class="text-btn" id="restore"><i data-lucide="history"></i>Restore autosave</button><button class="text-btn" id="new-shot"><i data-lucide="film"></i>New shot</button></div>
+  </dialog>
+  <dialog id="help-dialog">
+    <div class="dialog-title"><h2>Controls</h2><button data-close aria-label="Close controls"><i data-lucide="x"></i></button></div>
+    <div class="group">
+      <h3>Camera</h3>
+      <dl>
+        <dt>Orbit</dt><dd>Drag or arrow keys</dd>
+        <dt>Pan</dt><dd>Right-drag or Shift + drag</dd>
+        <dt>Look around</dt><dd>Alt + drag</dd>
+        <dt>Zoom</dt><dd>Scroll, pinch or + / −</dd>
+        <dt>Fly · down / up</dt><dd>W A S D · Q / E</dd>
+        <dt>Fine movement</dt><dd>Hold Shift with keys</dd>
+        <dt>Aim at a surface</dt><dd>Double-click or double-tap</dd>
+        <dt>Views · reset</dt><dd>1 / 2 / 3 · R</dd>
+        <dt>Full screen · hide UI</dt><dd>F · H</dd>
+      </dl>
+    </div>
+    <div class="group">
+      <h3>Studio</h3>
+      <dl>
+        <dt>Toggle Studio</dt><dd>T</dd>
+        <dt>Play / pause · loop</dt><dd>Space · L</dd>
+        <dt>Step one frame</dt><dd>, / .</dd>
+        <dt>Step ten frames</dt><dd>Shift + , / .</dd>
+        <dt>Mark in / out</dt><dd>I / O</dd>
+        <dt>Jump to in / out</dt><dd>Home / End</dd>
+        <dt>Set or update key</dt><dd>K</dd>
+        <dt>Chronophotography</dt><dd>C</dd>
+        <dt>Undo / redo</dt><dd>Ctrl Z / Ctrl Shift Z</dd>
+      </dl>
+      <p class="tip">Select a subject in Cast or click one in the scene. Drag an axis label for small adjustments. Positions are in metres, with Y pointing up.</p>
+    </div>
+    <p class="tip">Spring St adapted from <a href="https://spring-street-after-dark.matthewberman.chatgpt.site/" target="_blank" rel="noopener noreferrer">New York in miniature</a>. <a href="/three-license.txt" target="_blank">Three.js</a> · <a href="/lucide-license.txt" target="_blank">Lucide</a></p>
+  </dialog>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

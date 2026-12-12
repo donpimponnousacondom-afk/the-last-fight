@@ -1,0 +1,43 @@
+{
+  "name": "the-last-fight",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "test:browser": "npm run build && python3.14 -B scripts/modal/desktop.py",
+    "frames": "npm run build && node --import tsx scripts/frames.mjs --modal",
+    "gpu": "npm run build && node --import tsx scripts/frames.mjs --kit",
+    "modal": "npm run build && node --import tsx scripts/frames.mjs --modal",
+    "render:film": "npm run build && python3.14 -B scripts/modal/sequence.py film/motion/plan.json --order film/motion/worker-order.json --gpu RTX-PRO-6000 --workers 10 --timeout 660 --out renders/take",
+    "encode:film": "python3 -B scripts/finish.py renders/take renders/The-Last-Fight-1080p60.mp4 --threads 10",
+    "verify:film": "python3 -B scripts/verify_film.py",
+    "test:modal": "python3 -B tests/test_sequence.py",
+    "shot": "node --import tsx scripts/arrival.ts",
+    "vehicles": "node --import tsx scripts/pileup.ts",
+    "review": "npm run build && python3.14 -B scripts/modal/review.py",
+    "bench:fight": "npm run build && python3.14 -B scripts/modal/run.py fight-bench --gpus A10,L40S,RTX-PRO-6000 --samples 6",
+    "catalog": "npm run build && python3.14 -B scripts/modal/desktop.py --catalog",
+    "boards": "npm run build && node --import tsx scripts/panels.mjs",
+    "kit": "node --import tsx scripts/kit.mjs",
+    "score": "python3 -B scripts/score/last_stop.py",
+    "book": "node --import tsx scripts/boards-data.mjs && uv run --script scripts/boards.py"
+  },
+  "dependencies": {
+    "lucide": "^1.90.0",
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.186.0",
+    "playwright-core": "^1.66.0",
+    "prettier": "^3.10.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

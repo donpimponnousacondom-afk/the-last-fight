@@ -1,0 +1,597 @@
+[
+  {
+    "frame": 0,
+    "sample": 0,
+    "event": "The 6"
+  },
+  {
+    "frame": 900,
+    "sample": 720000,
+    "event": "Two taps"
+  },
+  {
+    "frame": 990,
+    "sample": 792000,
+    "event": "Last passenger out"
+  },
+  {
+    "frame": 1231,
+    "sample": 984480,
+    "event": "Platform contact 1"
+  },
+  {
+    "frame": 1260,
+    "sample": 1008000,
+    "event": "Inspectors in 5/4"
+  },
+  {
+    "frame": 1368,
+    "sample": 1093728,
+    "event": "Platform contact 2"
+  },
+  {
+    "frame": 1397,
+    "sample": 1117488,
+    "event": "Platform catch 1"
+  },
+  {
+    "frame": 1428,
+    "sample": 1141776,
+    "event": "Platform contact 3"
+  },
+  {
+    "frame": 1444,
+    "sample": 1155168,
+    "event": "Platform kick"
+  },
+  {
+    "frame": 1466,
+    "sample": 1172112,
+    "event": "Platform catch 2"
+  },
+  {
+    "frame": 1502,
+    "sample": 1200960,
+    "event": "Platform contact 4"
+  },
+  {
+    "frame": 1641,
+    "sample": 1312800,
+    "event": "First tread"
+  },
+  {
+    "frame": 1761,
+    "sample": 1408800,
+    "event": "Back on the street"
+  },
+  {
+    "frame": 1800,
+    "sample": 1440000,
+    "event": "Yellow / six bars, 144"
+  },
+  {
+    "frame": 1919,
+    "sample": 1534656,
+    "event": "Street contact 1"
+  },
+  {
+    "frame": 1944,
+    "sample": 1554720,
+    "event": "Street contact 2"
+  },
+  {
+    "frame": 1971,
+    "sample": 1576416,
+    "event": "Street contact 3"
+  },
+  {
+    "frame": 2000,
+    "sample": 1599984,
+    "event": "Five cabs"
+  },
+  {
+    "frame": 2036,
+    "sample": 1628714,
+    "event": "Taxi roof 1"
+  },
+  {
+    "frame": 2069,
+    "sample": 1655027,
+    "event": "Taxi roof 2"
+  },
+  {
+    "frame": 2102,
+    "sample": 1681341,
+    "event": "Taxi roof 3"
+  },
+  {
+    "frame": 2135,
+    "sample": 1707654,
+    "event": "Taxi roof 4"
+  },
+  {
+    "frame": 2168,
+    "sample": 1733968,
+    "event": "Stuck spring"
+  },
+  {
+    "frame": 2224,
+    "sample": 1779072,
+    "event": "Street contact 4"
+  },
+  {
+    "frame": 2236,
+    "sample": 1788416,
+    "event": "Taxi recoil 5"
+  },
+  {
+    "frame": 2252,
+    "sample": 1801040,
+    "event": "Taxi recoil 4"
+  },
+  {
+    "frame": 2262,
+    "sample": 1808880,
+    "event": "Catch Daybreak"
+  },
+  {
+    "frame": 2268,
+    "sample": 1813664,
+    "event": "Taxi recoil 3"
+  },
+  {
+    "frame": 2283,
+    "sample": 1826288,
+    "event": "Taxi recoil 2"
+  },
+  {
+    "frame": 2299,
+    "sample": 1838912,
+    "event": "Taxi recoil 1"
+  },
+  {
+    "frame": 2311,
+    "sample": 1848144,
+    "event": "Foot on the M6"
+  },
+  {
+    "frame": 2391,
+    "sample": 1912704,
+    "event": "Back on the curb"
+  },
+  {
+    "frame": 2400,
+    "sample": 1920000,
+    "event": "Express service / eight bars, 160"
+  },
+  {
+    "frame": 2509,
+    "sample": 2007072,
+    "event": "Street contact 5"
+  },
+  {
+    "frame": 2509,
+    "sample": 2007072,
+    "event": "M6 folds"
+  },
+  {
+    "frame": 2544,
+    "sample": 2034816,
+    "event": "Catch Sundown"
+  },
+  {
+    "frame": 2781,
+    "sample": 2224656,
+    "event": "Street contact 6"
+  },
+  {
+    "frame": 2790,
+    "sample": 2231769,
+    "event": "Relay recoil 1"
+  },
+  {
+    "frame": 2794,
+    "sample": 2235077,
+    "event": "Relay recoil 2"
+  },
+  {
+    "frame": 2800,
+    "sample": 2239632,
+    "event": "Relay recoil 3"
+  },
+  {
+    "frame": 2817,
+    "sample": 2253120,
+    "event": "Catch Afterburn"
+  },
+  {
+    "frame": 2870,
+    "sample": 2295840,
+    "event": "Shop canopy"
+  },
+  {
+    "frame": 2947,
+    "sample": 2357232,
+    "event": "Fire escape"
+  },
+  {
+    "frame": 3031,
+    "sample": 2424768,
+    "event": "At the window"
+  },
+  {
+    "frame": 3102,
+    "sample": 2481312,
+    "event": "Blue lands"
+  },
+  {
+    "frame": 3120,
+    "sample": 2496000,
+    "event": "Half-time / the rain"
+  },
+  {
+    "frame": 3137,
+    "sample": 2509584,
+    "event": "Street contact 7"
+  },
+  {
+    "frame": 3137,
+    "sample": 2509584,
+    "event": "Sparks through the grating"
+  },
+  {
+    "frame": 3154,
+    "sample": 2522832,
+    "event": "Palm on steel"
+  },
+  {
+    "frame": 3186,
+    "sample": 2548032,
+    "event": "Street contact 8"
+  },
+  {
+    "frame": 3192,
+    "sample": 2553168,
+    "event": "Grating splits 1"
+  },
+  {
+    "frame": 3197,
+    "sample": 2557344,
+    "event": "Grating splits 2"
+  },
+  {
+    "frame": 3290,
+    "sample": 2631840,
+    "event": "One bead of rain"
+  },
+  {
+    "frame": 3295,
+    "sample": 2635824,
+    "event": "Heel meets the road"
+  },
+  {
+    "frame": 3333,
+    "sample": 2665680,
+    "event": "Mercury 1"
+  },
+  {
+    "frame": 3340,
+    "sample": 2671584,
+    "event": "Mercury 2"
+  },
+  {
+    "frame": 3349,
+    "sample": 2678448,
+    "event": "Mercury 3"
+  },
+  {
+    "frame": 3412,
+    "sample": 2728944,
+    "event": "Hand on the road"
+  },
+  {
+    "frame": 3428,
+    "sample": 2742000,
+    "event": "Closing circle"
+  },
+  {
+    "frame": 3618,
+    "sample": 2894400,
+    "event": "The far curb"
+  },
+  {
+    "frame": 3707,
+    "sample": 2965104,
+    "event": "Heel after the orbit"
+  },
+  {
+    "frame": 3866,
+    "sample": 3092016,
+    "event": "Fingers cross"
+  },
+  {
+    "frame": 3915,
+    "sample": 3132000,
+    "event": "The white edge breaks free"
+  },
+  {
+    "frame": 4012,
+    "sample": 3208896,
+    "event": "Gravity returns"
+  },
+  {
+    "frame": 4066,
+    "sample": 3252288,
+    "event": "The slabs come down"
+  },
+  {
+    "frame": 4269,
+    "sample": 3415200,
+    "event": "Blue wrist lock"
+  },
+  {
+    "frame": 4296,
+    "sample": 3436320,
+    "event": "Blue passing heel"
+  },
+  {
+    "frame": 4320,
+    "sample": 3456000,
+    "event": "Pressure at the hem"
+  },
+  {
+    "frame": 4352,
+    "sample": 3481488,
+    "event": "Blue bounce 1"
+  },
+  {
+    "frame": 4369,
+    "sample": 3495072,
+    "event": "Blue bounce 2"
+  },
+  {
+    "frame": 4448,
+    "sample": 3558048,
+    "event": "Lift Blue"
+  },
+  {
+    "frame": 4560,
+    "sample": 3648000,
+    "event": "Black Crown / nine bars, 180"
+  },
+  {
+    "frame": 4756,
+    "sample": 3804512,
+    "event": "The crosswalk lets go"
+  },
+  {
+    "frame": 4875,
+    "sample": 3899664,
+    "event": "Both land underground"
+  },
+  {
+    "frame": 4938,
+    "sample": 3949780,
+    "event": "Reflection 1"
+  },
+  {
+    "frame": 4975,
+    "sample": 3979610,
+    "event": "Reflection 2"
+  },
+  {
+    "frame": 5010,
+    "sample": 4007557,
+    "event": "Reflection 3"
+  },
+  {
+    "frame": 5044,
+    "sample": 4034847,
+    "event": "Reflection 4"
+  },
+  {
+    "frame": 5076,
+    "sample": 4060381,
+    "event": "Reflection 5"
+  },
+  {
+    "frame": 5105,
+    "sample": 4083662,
+    "event": "Reflection 6"
+  },
+  {
+    "frame": 5193,
+    "sample": 4154128,
+    "event": "Ink crown"
+  },
+  {
+    "frame": 5280,
+    "sample": 4224000,
+    "event": "The orbit / 240 frames"
+  },
+  {
+    "frame": 5520,
+    "sample": 4416000,
+    "event": "192 / twelve bars"
+  },
+  {
+    "frame": 5569,
+    "sample": 4455120,
+    "event": "The edge of the picture breaks"
+  },
+  {
+    "frame": 5745,
+    "sample": 4596000,
+    "event": "Transfer 1"
+  },
+  {
+    "frame": 5764,
+    "sample": 4611000,
+    "event": "Transfer 2"
+  },
+  {
+    "frame": 5778,
+    "sample": 4621890,
+    "event": "Sky answer 1"
+  },
+  {
+    "frame": 5783,
+    "sample": 4626000,
+    "event": "Transfer 3"
+  },
+  {
+    "frame": 5802,
+    "sample": 4641000,
+    "event": "Transfer 4"
+  },
+  {
+    "frame": 5820,
+    "sample": 4656000,
+    "event": "Transfer 5"
+  },
+  {
+    "frame": 5834,
+    "sample": 4666890,
+    "event": "Sky answer 2"
+  },
+  {
+    "frame": 5839,
+    "sample": 4671000,
+    "event": "Transfer 6"
+  },
+  {
+    "frame": 5858,
+    "sample": 4686000,
+    "event": "Transfer 7"
+  },
+  {
+    "frame": 5877,
+    "sample": 4701000,
+    "event": "Transfer 8"
+  },
+  {
+    "frame": 5890,
+    "sample": 4711890,
+    "event": "Sky answer 3"
+  },
+  {
+    "frame": 5895,
+    "sample": 4716000,
+    "event": "Transfer 9"
+  },
+  {
+    "frame": 5914,
+    "sample": 4731000,
+    "event": "Transfer 10"
+  },
+  {
+    "frame": 5933,
+    "sample": 4746000,
+    "event": "Transfer 11"
+  },
+  {
+    "frame": 5947,
+    "sample": 4756890,
+    "event": "Sky answer 4"
+  },
+  {
+    "frame": 5952,
+    "sample": 4761000,
+    "event": "Transfer 12"
+  },
+  {
+    "frame": 6051,
+    "sample": 4840272,
+    "event": "Street peels off"
+  },
+  {
+    "frame": 6210,
+    "sample": 4967712,
+    "event": "Pane comes loose"
+  },
+  {
+    "frame": 6268,
+    "sample": 5013792,
+    "event": "Catch the window"
+  },
+  {
+    "frame": 6294,
+    "sample": 5034816,
+    "event": "Pip answers"
+  },
+  {
+    "frame": 6420,
+    "sample": 5136000,
+    "event": "Two tails, one window"
+  },
+  {
+    "frame": 6487,
+    "sample": 5189280,
+    "event": "Red lands"
+  },
+  {
+    "frame": 6533,
+    "sample": 5225952,
+    "event": "Slip"
+  },
+  {
+    "frame": 6582,
+    "sample": 5265312,
+    "event": "Return"
+  },
+  {
+    "frame": 6633,
+    "sample": 5305920,
+    "event": "First bounce"
+  },
+  {
+    "frame": 6699,
+    "sample": 5358576,
+    "event": "Red counters"
+  },
+  {
+    "frame": 6769,
+    "sample": 5414784,
+    "event": "Back to the edge"
+  },
+  {
+    "frame": 6810,
+    "sample": 5447376,
+    "event": "Second bounce"
+  },
+  {
+    "frame": 6853,
+    "sample": 5481984,
+    "event": "Ring out"
+  },
+  {
+    "frame": 6854,
+    "sample": 5482752,
+    "event": "Crown splits"
+  },
+  {
+    "frame": 6896,
+    "sample": 5516736,
+    "event": "Skip"
+  },
+  {
+    "frame": 6921,
+    "sample": 5536320,
+    "event": "Over the rim"
+  },
+  {
+    "frame": 6962,
+    "sample": 5568816,
+    "event": "Crown snaps"
+  },
+  {
+    "frame": 6986,
+    "sample": 5588016,
+    "event": "Last tap"
+  },
+  {
+    "frame": 7008,
+    "sample": 5606400,
+    "event": "Title"
+  }
+]

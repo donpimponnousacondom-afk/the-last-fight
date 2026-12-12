@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c0d0f" />
+    <meta
+      name="description"
+      content="Follow the silk through five live shots on Spring Street. Loop a gust, step through a fold, or open the character in Cast."
+    />
+    <title>Cloth study · The Last Fight</title>
+    <link rel="icon" href="/6.svg" />
+  </head>
+  <body>
+    <header id="mast"></header>
+    <main id="review">
+      <div class="film-title">
+        <div class="heading">
+          <h1>Cloth study</h1>
+          <p>Live <i></i> 00:18 <i></i> 60 fps</p>
+        </div>
+        <div class="actions">
+          <button id="copy" aria-label="Copy link to frame" title="Copy link to this frame">
+            <i data-lucide="link-2"></i>
+          </button>
+          <button id="save" aria-label="Save frame as PNG" title="Save frame as PNG (1920 × 1080)">
+            <i data-lucide="download"></i>
+          </button>
+          <a id="cast-link" href="/cast/?role=hero">
+            <img id="avatar" alt="" width="34" height="32" />
+            <span><span class="wide">Open in </span>Cast</span>
+            <i data-lucide="arrow-up-right"></i>
+          </a>
+          <output id="notice" role="status" hidden></output>
+        </div>
+      </div>
+      <div id="screen">
+        <div class="picture">
+          <canvas id="live" width="1280" height="720" aria-label="Live cloth simulation"></canvas>
+          <div id="status" role="status">
+            <span>Loading Spring Street</span>
+            <progress id="loading" value="0" max="1" aria-label="Loading Spring Street"></progress>
+          </div>
+          <div id="fallback" hidden>
+            <span>WebGL couldn’t load this scene.</span>
+            <a href="/cast/">Return to Cast</a>
+          </div>
+        </div>
+        <div id="deck">
+          <div class="timeline">
+            <span id="elapsed">00:00</span>
+            <div id="track">
+              <input id="scrub" aria-label="Frame" min="0" max="1079" type="range" value="0" step="1" />
+              <div id="ticks" aria-hidden="true"></div>
+            </div>
+            <span>00:18</span>
+          </div>
+          <div class="transport">
+            <div class="settings">
+              <button
+                id="loop"
+                title="Loop current shot (L)"
+                aria-label="Loop current shot"
+                aria-pressed="false"
+                aria-keyshortcuts="L"
+              >
+                <i data-lucide="repeat-1"></i>
+              </button>
+              <label class="speed">
+                <select id="speed" aria-label="Playback speed" title="Playback speed">
+                  <option value=".1">0.1×</option>
+                  <option value=".25">0.25×</option>
+                  <option value=".5">0.5×</option>
+                  <option selected value="1">1×</option>
+                  <option value="2">2×</option>
+                </select>
+                <i data-lucide="chevron-down"></i>
+              </label>
+            </div>
+            <div class="playback">
+              <button
+                id="previous"
+                title="Previous frame (← or comma, Shift for 10)"
+                aria-label="Previous frame"
+                aria-keyshortcuts="ArrowLeft ,"
+              >
+                <i data-lucide="step-back"></i>
+              </button>
+              <button id="play" title="Play (Space)" aria-label="Play" aria-keyshortcuts="Space">
+                <i data-lucide="play"></i><i data-lucide="pause"></i>
+              </button>
+              <button
+                id="next"
+                title="Next frame (→ or period, Shift for 10)"
+                aria-label="Next frame"
+                aria-keyshortcuts="ArrowRight ."
+              >
+                <i data-lucide="step-forward"></i>
+              </button>
+            </div>
+            <div class="readout">
+              <label for="frame">Frame</label>
+              <input
+                id="frame"
+                aria-label="Frame number, 0 to 1079"
+                title="Jump to a frame from 0 to 1079"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]{1,4}"
+                autocomplete="off"
+                maxlength="4"
+                value="0000"
+              />
+              <span>/ 1079</span>
+              <button id="expand" title="Full screen (F)" aria-label="Full screen" aria-keyshortcuts="F">
+                <i data-lucide="maximize"></i><i data-lucide="minimize"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav id="moments" aria-label="Jump to a shot">
+        <button>
+          <svg aria-hidden="true" viewBox="0 0 56 40">
+            <path fill="#c31534" d="M53 14Q41 26 31 25T9 38l4-8-7 3C24 10 30 25 51 9Z" />
+            <path fill="#ff3938" d="M53 10C27-9 24 24 2 11l5 8-5-1C26 35 33 0 52 16Z" />
+            <path fill="#ff998d" d="M53 10C27-9 24 24 2 11c22 16 26-17 51 0Z" />
+          </svg>
+        </button>
+        <button>
+          <svg aria-hidden="true" viewBox="0 0 56 40">
+            <path fill="#ffbe29" d="M5 26C24 14 29 36 53 20l-5 7 6 1C33 40 20 21 5 31Z" />
+            <path fill="#b9c4d2" d="M52 11C39 24 34 8 19 14l-2 6C31 13 41 29 52 11Z" />
+            <path fill="#f3f6fa" d="M51 9C33-2 20 19 2 10l5 8c19 6 27-16 44-4Z" />
+          </svg>
+        </button>
+        <button>
+          <svg aria-hidden="true" viewBox="0 0 56 40">
+            <path fill="#286ff2" d="M53 6C28 4 25 15 1 11l12 24Q25 37 39 23L53 9Z" />
+            <path
+              fill="#69cfff"
+              d="M51 7C26 6 24 16 2 12l1 2C26 17 26 7 51 7ZM14 32Q23 31 39 20 28 31 14 32Z"
+            />
+            <path fill="#1245bf" d="M52 8C27 7 22 21 6 19l4 9C24 28 35 10 52 8Z" />
+          </svg>
+        </button>
+        <button>
+          <svg aria-hidden="true" viewBox="0 0 56 40">
+            <path fill="#a92b38" d="M3 18C18 27 21 13 39 27l9 9-6-2 1 3C29 32 30 23 3 22Z" />
+            <path
+              fill="#222632"
+              stroke="#bac1ce"
+              stroke-width="1.25"
+              d="M4 16C25 16 29-1 48 10l-4 2 8 2-6 2 4 4C29 13 24 27 4 21Z"
+            />
+            <path fill="#ff3849" d="M5 17Q21 19 36 10 22 21 5 19Z" />
+          </svg>
+        </button>
+        <button>
+          <svg aria-hidden="true" viewBox="0 0 56 40">
+            <path
+              fill="#bf2145"
+              d="M51 19Q28 21 21 1 22 21 51 22M51 19Q23 22 6 8 15 22 51 22M51 19Q30 18 14 38 29 24 51 23"
+            />
+            <path
+              fill="#ff5441"
+              d="M51 19C31 20 29 5 10 2 31 12 26 22 51 22M51 19C24 30 14 14 1 21 17 20 28 32 51 21M51 20Q27 18 27 40 34 24 51 23Z"
+            />
+          </svg>
+        </button>
+      </nav>
+    </main>
+    <script type="module" src="/src/silk/main.ts"></script>
+  </body>
+</html>

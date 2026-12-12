@@ -1,0 +1,44 @@
+#seal-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  font-size: 13px;
+  color: #cecfd5;
+  white-space: nowrap;
+}
+#seal-control input {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+#seal-control output {
+  width: 40px;
+  text-align: right;
+  font: 12px var(--mono);
+  color: #e9e9ed;
+}
+#seal-control button {
+  width: 22px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 4px;
+  color: #babcc6;
+  background: transparent;
+}
+#seal-control button:hover:not(:disabled) {
+  color: white;
+  background: #393a44;
+}
+#seal-control button:disabled {
+  opacity: 0.45;
+}
+#seal-control svg {
+  width: 14px;
+  height: 14px;
+}
+#knobs #seal-control {
+  margin-top: 13px;
+}

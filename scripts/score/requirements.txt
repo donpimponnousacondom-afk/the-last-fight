@@ -1,0 +1,3 @@
+# Python 3.13. Only needed to synthesize a fresh mix.
+numpy==2.2.4
+scipy==1.18.1

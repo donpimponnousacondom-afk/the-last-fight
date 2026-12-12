@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0c0d0f" />
+    <meta
+      name="description"
+      content="A live miniature action short set on Spring St. Step through 7,080 frames, orbit the diorama and inspect the scarves and capes in motion."
+    />
+    <title>Live battle · The Last Fight</title>
+    <link rel="icon" href="/6.svg" />
+  </head>
+  <body>
+    <header id="mast"></header>
+    <main id="battle">
+      <div id="work">
+        <section id="stage" aria-label="Live 3D battle">
+          <div id="viewport">
+            <canvas
+              id="live"
+              width="960"
+              height="540"
+              tabindex="0"
+              aria-label="Drag to orbit. Shift and drag to pan. Scroll to zoom."
+            ></canvas>
+            <div id="cloth-points" hidden aria-hidden="true">
+              <i data-cloth="scarf"></i>
+              <i data-cloth="cape"></i>
+              <i data-cloth="hook"></i>
+              <i data-cloth="tip"></i>
+            </div>
+            <div id="opening">
+              <img id="place" alt="" />
+              <div>
+                <span class="loader"><i></i></span><strong>Building Spring St</strong>
+              </div>
+            </div>
+            <div id="fallback" hidden>
+              WebGL 2 is unavailable. <a href="/story/">Open the shot boards</a>
+            </div>
+            <button id="curtain" class="large" aria-label="Play battle" hidden>
+              <i data-lucide="play"></i>
+            </button>
+            <button type="button" id="rehearsal-label" title="Return to live view (Esc)" hidden>
+              <i data-lucide="repeat-2"></i><span id="rehearsal-readout"></span>
+              <i data-lucide="x"></i>
+            </button>
+            <div id="preview-label" hidden>
+              Free camera <button id="resume">Reset <kbd>R</kbd></button>
+            </div>
+          </div>
+        </section>
+        <aside id="panel" hidden>
+          <header>
+            <h2 id="view-label">Shot list</h2>
+            <button id="close" title="Close panel" aria-label="Close panel">
+              <i data-lucide="x"></i>
+            </button>
+          </header>
+          <section id="queue"></section>
+          <section id="knobs" hidden>
+            <div class="strip">
+              <h3>Camera</h3>
+              <button id="reset">Reset</button>
+            </div>
+            <p>Drag to orbit, scroll to zoom, or hold Shift and drag to pan.</p>
+            <fieldset>
+              <legend>Position <small>m</small></legend>
+              <div class="triple" id="position"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Look at <small>m</small></legend>
+              <div class="triple" id="target"></div>
+            </fieldset>
+            <div class="triple">
+              <label>FOV °<input id="fov" type="number" step=".1" min="4" max="120" /></label>
+              <label>Roll °<input id="roll" type="number" step=".1" min="-180" max="180" /></label>
+              <label>Blur<input id="blur" type="number" step="1" min="0" max="100" /></label>
+            </div>
+            <div id="seal-control" hidden></div>
+            <div class="strip">
+              <h3>Contact review</h3>
+              <span id="beat-readout"></span>
+            </div>
+            <div class="review-nav row">
+              <button type="button" id="prior-beat" title="Previous mark ([)" aria-label="Previous mark">
+                <i data-lucide="chevron-down"></i>
+              </button>
+              <select id="beat" aria-label="Jump to a contact"></select>
+              <button type="button" id="next-beat" title="Next mark (])" aria-label="Next mark">
+                <i data-lucide="chevron-down"></i>
+              </button>
+            </div>
+            <div id="hands" aria-label="Red Scarf’s gear">
+              <div><small>Left hand</small><span id="grip-left">Free</span></div>
+              <div><small>Right hand</small><span id="grip-right">Free</span></div>
+            </div>
+            <section id="cloth-check" hidden aria-label="Fire escape cloth measurements">
+              <div class="row">
+                <strong>Rail clearance</strong
+                ><label class="row"
+                  >Points<input
+                    type="checkbox"
+                    id="cloth-guides"
+                    aria-label="Show cloth guides"
+                    aria-describedby="cloth-hint"
+                /></label>
+              </div>
+              <div id="cloth-values">
+                <div data-cloth="scarf">Scarf <span id="cloth-scarf"></span></div>
+                <div data-cloth="cape">Cape <span id="cloth-cape"></span></div>
+                <div data-cloth="hook">Hook <span id="cloth-hook"></span></div>
+                <div data-cloth="tip">Tip <span id="cloth-tip"></span></div>
+              </div>
+              <p id="cloth-hint">
+                Gaps run from the rail’s collision surface toward the street. The lower tip reads above
+                (+) or below (−) the grate.
+              </p>
+            </section>
+            <label class="row"
+              >Loop 1.5 s around contact<input type="checkbox" id="loop-contact"
+            /></label>
+            <label class="row">Play every frame<input type="checkbox" id="all-frames" /></label>
+            <p>
+              Use [ and ] to jump between marks. Playing every frame pauses the score and waits for each
+              image.
+            </p>
+            <div class="strip">
+              <h3 id="rehearsal-title">Motion rehearsal</h3>
+              <span class="rehearsal-format">1080p · 60 fps</span>
+            </div>
+            <section id="rehearsal" aria-labelledby="rehearsal-title">
+              <div class="rehearsal-tools">
+                <button type="button" id="rehearse" aria-describedby="rehearsal-hint">
+                  <i data-lucide="repeat-2"></i><span id="rehearse-action">Prepare loop</span>
+                </button>
+                <span id="rehearsal-range"></span>
+              </div>
+              <progress
+                id="rehearsal-progress"
+                value="0"
+                max="90"
+                aria-label="Frames prepared"
+                hidden
+              ></progress>
+              <div id="rehearsal-track" hidden>
+                <input type="range" id="rehearsal-seek" step="1" aria-label="Rehearsal frame" />
+              </div>
+              <p id="rehearsal-hint" role="status"></p>
+            </section>
+            <div class="strip">
+              <h3>Chronophotography</h3>
+              <input type="checkbox" id="ghost" aria-label="Show exposures" />
+            </div>
+            <label class="stack"
+              >Spacing <output id="spacing">6 frames</output>
+              <input type="range" min="1" max="30" value="6" id="space" />
+            </label>
+            <p>Blue shows the past. Amber shows the future. Trails continue across shot markers.</p>
+            <div class="strip"><h3>Framing</h3></div>
+            <label class="row">Letterbox and title <input type="checkbox" id="bars" checked /></label>
+            <label class="row">Impact flashes<input type="checkbox" id="impact" checked /></label>
+            <label class="row">Loop this shot <input type="checkbox" id="loop" /></label>
+            <label class="row"
+              >Resolution<select id="quality">
+                <option value="auto">Auto</option>
+                <option value="draft">Draft</option>
+                <option value="720">720p</option>
+                <option value="1080">1080p</option>
+              </select></label
+            >
+            <div class="pair">
+              <button id="copy-rig"><i data-lucide="copy"></i> Camera</button
+              ><button id="save"><i data-lucide="download"></i> PNG</button>
+            </div>
+          </section>
+        </aside>
+      </div>
+      <div id="desk">
+        <div class="scenes">
+          <button id="shots" aria-expanded="false" aria-controls="panel">
+            <i data-lucide="list-video"></i><span id="count">01</span
+            ><strong id="shot">Spring Street after dark</strong><i data-lucide="chevron-down"></i>
+          </button>
+          <div id="chapters"></div>
+          <div class="actions">
+            <button id="url" aria-label="Copy link to frame" title="Copy link to frame">
+              <i data-lucide="link-2"></i>
+            </button>
+            <button
+              id="inspect"
+              aria-label="Camera and motion controls"
+              title="Camera and motion controls"
+              aria-expanded="false"
+              aria-controls="panel"
+            >
+              <i data-lucide="sliders-horizontal"></i><span>Inspect</span>
+            </button>
+          </div>
+        </div>
+        <div class="track">
+          <div id="progress"></div>
+          <div id="ticks"></div>
+          <input
+            id="seek"
+            type="range"
+            min="0"
+            max="7079"
+            step="1"
+            value="0"
+            aria-label="Timeline"
+          /><output id="hover" hidden></output>
+        </div>
+        <div id="transport">
+          <div class="time"><output id="time">00:00:00</output><span> / 01:58</span></div>
+          <div id="keys">
+            <button id="back" title="Previous shot" aria-label="Previous shot">
+              <i data-lucide="skip-back"></i>
+            </button>
+            <button id="previous" title="Previous frame (,)" aria-label="Previous frame">
+              <i data-lucide="step-back"></i>
+            </button>
+            <button id="play" title="Play (Space)" aria-label="Play">
+              <i data-lucide="play"></i><i data-lucide="pause" hidden></i>
+            </button>
+            <button id="next" title="Next frame (.)" aria-label="Next frame">
+              <i data-lucide="step-forward"></i>
+            </button>
+            <button id="forward" title="Next shot" aria-label="Next shot">
+              <i data-lucide="skip-forward"></i>
+            </button>
+          </div>
+          <div class="right">
+            <button id="sound" aria-label="Mute score" title="Mute score (M)">
+              <i data-lucide="volume-2"></i><i data-lucide="volume-x" hidden></i>
+            </button>
+            <label class="step"
+              ><span>F</span
+              ><input id="frame" aria-label="Frame" value="0" inputmode="numeric" maxlength="4"
+            /></label>
+            <select id="rate" title="Playback speed" aria-label="Playback speed">
+              <option value=".1">0.1×</option>
+              <option value=".25">0.25×</option>
+              <option value=".5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="1.5">1.5×</option>
+              <option value="2">2×</option>
+            </select>
+            <button id="full" title="Fullscreen (F)" aria-label="Fullscreen">
+              <i data-lucide="maximize"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <audio id="audio" preload="none" src="/sound/last-stop.m4a"></audio>
+      <output id="notice" role="status" hidden></output>
+    </main>
+    <script type="module" src="/src/action/main.ts"></script>
+  </body>
+</html>

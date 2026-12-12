@@ -1,0 +1,107 @@
+{
+  "gpu": "RTX-PRO-6000",
+  "contributingWorkers": 10,
+  "peakContributors": 10,
+  "totalSeconds": 254.72261161915958,
+  "dispatchToFilesSeconds": 192.33812983706594,
+  "muxAndCheckSeconds": 60.48082282952964,
+  "workerUSD": 1.9085454920930864,
+  "workerSeconds": 1853.3566496372223,
+  "reusedFrames": 0,
+  "output": {
+    "images": 7080,
+    "hashesVerified": true
+  },
+  "errors": [],
+  "build": "108fe848b610a617e95dc0d94a497c1b09f27b30e099cc0557a854b47b1640a4",
+  "workers": {
+    "1": 708,
+    "2": 504,
+    "3": 732,
+    "4": 492,
+    "5": 744,
+    "6": 768,
+    "7": 768,
+    "8": 840,
+    "9": 768,
+    "10": 756
+  },
+  "checkedReviewPoses": 223,
+  "checkedShutterPoses": 58,
+  "checkedRailFrames": 137,
+  "minCapeClearanceMm": 85.0,
+  "scoreCues": 119,
+  "reviewMarks": 65,
+  "reels": [
+    {
+      "title": "The 6",
+      "color": "#62e4a5",
+      "start": 0,
+      "end": 15,
+      "meter": "Free time"
+    },
+    {
+      "title": "All clear",
+      "color": "#ebdfc9",
+      "start": 15,
+      "end": 21,
+      "meter": "80 BPM"
+    },
+    {
+      "title": "White",
+      "color": "#f1f3fc",
+      "start": 21,
+      "end": 30,
+      "meter": "133\u2153 BPM \u00b7 5/4"
+    },
+    {
+      "title": "Yellow",
+      "color": "#ffe254",
+      "start": 30,
+      "end": 52,
+      "meter": "144 \u2192 160 BPM"
+    },
+    {
+      "title": "Blue",
+      "color": "#5cbfff",
+      "start": 52,
+      "end": 57.125,
+      "meter": "160 BPM"
+    },
+    {
+      "title": "Domain",
+      "color": "#9af9f4",
+      "start": 57.125,
+      "end": 76,
+      "meter": "Suspended \u2192 160 BPM"
+    },
+    {
+      "title": "Red",
+      "color": "#ff5a59",
+      "start": 76,
+      "end": 88,
+      "meter": "180 BPM"
+    },
+    {
+      "title": "Hold",
+      "color": "#d3baff",
+      "start": 88,
+      "end": 92,
+      "meter": "Four seconds"
+    },
+    {
+      "title": "Overdrive",
+      "color": "#ffd697",
+      "start": 92,
+      "end": 107,
+      "meter": "192 BPM"
+    },
+    {
+      "title": "Ring out",
+      "color": "#ff816c",
+      "start": 107,
+      "end": 118,
+      "meter": "192 BPM \u2192 silence"
+    }
+  ]
+}
